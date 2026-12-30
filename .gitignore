@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# PyInstaller / packaging output
+build/
+dist/
+*.spec
+*.dmg
+
+# Local runtime data (regenerated via "Wiki Sync" / sync_wiki.py)
+data/world.db
+data/world.db-wal
+data/world.db-shm
+data/cache/
+
+# macOS
+.DS_Store

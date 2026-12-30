@@ -1,0 +1,51 @@
+pack_id: harry_potter_marauders_map_v011
+display_name: "Harry Potter: Diagon Alley, Hogsmeade & St. Mungo's (v0.11)"
+wiki_api_url: "https://harrypotter.fandom.com/api.php"
+wiki_base_url: "https://harrypotter.fandom.com/wiki/"
+user_agent: "WikiWorldReader/0.11 (Personal Non-Commercial Reader; Python httpx)"
+
+max_pages_per_category: 500
+
+currency:
+  base_unit: "Knut"
+  units:
+    Galleon: 493
+    Sickle: 29
+    Knut: 1
+  gbp_reference_per_galleon: 4.93
+
+category_routes:
+  "Category:Potions": "books"
+  "Category:Books": "books"
+  "Category:Beasts": "creatures"
+  "Category:Creatures": "creatures"
+  "Category:Plants": "herbs"
+  "Category:Fungi": "herbs"
+  "Category:Potion ingredients": "herbs"
+  "Category:Cursed objects": "blackmarket"
+  "Category:Dark Arts": "blackmarket"
+
+seed_pages:
+  - "Diagon Alley"
+  - "Knockturn Alley"
+  - "Leaky Cauldron"
+  - "Potage's Cauldron Shop"
+  - "Flourish and Blotts"
+  - "Borgin and Burkes"
+  - "Slug & Jiggers Apothecary"
+  - "Mr Mulpepper's Apothecary"
+  - "Eeylops Owl Emporium"
+  - "Magical Menagerie"
+  - "Gringotts Wizarding Bank"
+  - "Ollivanders"
+  - "Hogsmeade"
+  - "Three Broomsticks Inn"
+  - "Hog's Head Inn"
+  - "Honeydukes"
+  - "Zonko's Joke Shop"
+  - "Dervish and Banges"
+  - "Scrivenshaft's Quill Shop"
+  - "Gladrags Wizardwear"
+  - "Hogsmeade Post Office"
+  - "Shrieking Shack"
+  - "St Mungo's Hospital for Magical Maladies and Injuries"
