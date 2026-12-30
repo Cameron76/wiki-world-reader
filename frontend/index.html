@@ -3109,68 +3109,88 @@
         osc.start(now);
         osc.stop(now + 0.055);
       },
-      // --- Healing Minnaert potion cauldron bubble trigger ---
-      triggerPotionBubble(ctx, dest, isSmall) {
+      // --- Deep, thick Hogwarts Potions Class cauldron bubble (low-pitched & soothing) ---
+      triggerPotionBubble(ctx, dest, isMedium) {
         const now = ctx.currentTime;
-        const dur = isSmall ? (0.042 + Math.random() * 0.032) : (0.068 + Math.random() * 0.058);
-        const f0 = isSmall ? (420 + Math.random() * 290) : (165 + Math.random() * 195);
-        const ratio = 1.38 + Math.random() * 0.34;
+        const dur = isMedium ? (0.068 + Math.random() * 0.042) : (0.095 + Math.random() * 0.065);
+        const f0 = isMedium ? (145 + Math.random() * 85) : (72 + Math.random() * 75);
+        const ratio = 1.22 + Math.random() * 0.16;
 
         const osc = ctx.createOscillator();
         osc.type = "sine";
         osc.frequency.setValueAtTime(f0, now);
         osc.frequency.exponentialRampToValueAtTime(f0 * ratio, now + dur);
 
-        // Soft warm second harmonic for viscous liquid body
-        const osc2 = ctx.createOscillator();
-        osc2.type = "triangle";
-        osc2.frequency.setValueAtTime(f0 * 1.98, now);
-        osc2.frequency.exponentialRampToValueAtTime(f0 * ratio * 1.98, now + dur);
-        const g2 = ctx.createGain();
-        g2.gain.value = 0.14;
-
+        // Soft low-passed liquid thump for thick viscous potion body
         const env = ctx.createGain();
-        const peak = isSmall ? (0.055 + Math.random() * 0.045) : (0.11 + Math.random() * 0.08);
+        const peak = isMedium ? (0.085 + Math.random() * 0.055) : (0.16 + Math.random() * 0.09);
         env.gain.setValueAtTime(0.0001, now);
-        env.gain.linearRampToValueAtTime(peak, now + dur * 0.32);
+        env.gain.linearRampToValueAtTime(peak, now + dur * 0.36);
         env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
 
         const lp = ctx.createBiquadFilter();
         lp.type = "lowpass";
-        lp.frequency.value = isSmall ? 1400 : 880;
+        lp.frequency.value = isMedium ? 440 : 320;
 
         const pan = ctx.createStereoPanner();
-        pan.pan.value = (Math.random() * 2 - 1) * 0.38;
+        pan.pan.value = (Math.random() * 2 - 1) * 0.32;
 
-        osc.connect(lp);
-        osc2.connect(g2).connect(lp);
-        lp.connect(env).connect(pan).connect(dest);
-
+        osc.connect(lp).connect(env).connect(pan).connect(dest);
         osc.start(now);
-        osc2.start(now);
         osc.stop(now + dur + 0.015);
-        osc2.stop(now + dur + 0.015);
       },
-      // --- Authentic fireplace wood crackle & ember pop ---
-      triggerFireCrackle(ctx, dest, isLogPop) {
+      // --- Delicate distant glass phial clink (Potions dungeon detail) ---
+      triggerGlassClink(ctx, dest) {
         const now = ctx.currentTime;
-        const dur = isLogPop ? (0.016 + Math.random() * 0.018) : (0.003 + Math.random() * 0.007);
+        const base = 1750 + Math.random() * 520;
+        const pan = ctx.createStereoPanner();
+        pan.pan.value = (Math.random() * 2 - 1) * 0.65;
+        pan.connect(dest);
+
+        [1, 1.58].forEach((mult, idx) => {
+          const osc = ctx.createOscillator();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(base * mult, now);
+          const g = ctx.createGain();
+          const peak = idx === 0 ? 0.014 : 0.007;
+          const dur = idx === 0 ? 0.14 : 0.08;
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(peak, now + 0.003);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+          osc.connect(g).connect(pan);
+          osc.start(now);
+          osc.stop(now + dur + 0.01);
+        });
+      },
+      // --- Authentic fireplace wood crackle, crisp snap & warm log pop ---
+      triggerFireCrackle(ctx, dest, kind) {
+        const now = ctx.currentTime;
+        const isLogPop = kind === "pop";
+        const isSnap = kind === "snap";
+        const dur = isLogPop
+          ? (0.014 + Math.random() * 0.016)
+          : (isSnap ? (0.005 + Math.random() * 0.008) : (0.0022 + Math.random() * 0.0045));
         const src = ctx.createBufferSource();
         src.buffer = this.getNoiseBuffer(ctx, "white");
 
         const bp = ctx.createBiquadFilter();
         bp.type = "bandpass";
-        bp.frequency.setValueAtTime(isLogPop ? (520 + Math.random() * 480) : (1800 + Math.random() * 3400), now);
-        bp.Q.value = isLogPop ? 1.8 : 2.6;
+        bp.frequency.setValueAtTime(
+          isLogPop ? (680 + Math.random() * 520) : (isSnap ? (1600 + Math.random() * 1400) : (3000 + Math.random() * 3200)),
+          now
+        );
+        bp.Q.value = isLogPop ? 1.6 : (isSnap ? 2.1 : 2.8);
 
         const g = ctx.createGain();
-        const peak = isLogPop ? (0.26 + Math.random() * 0.22) : (0.12 + Math.random() * 0.24);
+        const peak = isLogPop
+          ? (0.34 + Math.random() * 0.28)
+          : (isSnap ? (0.28 + Math.random() * 0.28) : (0.16 + Math.random() * 0.26));
         g.gain.setValueAtTime(0.0001, now);
-        g.gain.exponentialRampToValueAtTime(peak, now + 0.0012);
+        g.gain.exponentialRampToValueAtTime(peak, now + 0.0009);
         g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
 
         const pan = ctx.createStereoPanner();
-        pan.pan.value = (Math.random() * 2 - 1) * 0.48;
+        pan.pan.value = (Math.random() * 2 - 1) * 0.52;
 
         src.connect(bp).connect(g).connect(pan).connect(dest);
         src.start(now, Math.random() * 7.0, dur + 0.01);
@@ -3235,101 +3255,129 @@
           entry.stoppers.push(() => { washSrc.stop(); });
 
         } else if (ch === "cauldron") {
-          // Layer 1: Warm, comforting low liquid simmer bed
+          // Potions Class Dungeon Ambience:
+          // Layer 1: Subtle warm low simmer bed (quiet, non-muddy)
           const bedSrc = this.makeLoopSource(ctx, "brown");
+          const bedHp = ctx.createBiquadFilter();
+          bedHp.type = "highpass";
+          bedHp.frequency.value = 60;
           const bedLp = ctx.createBiquadFilter();
           bedLp.type = "lowpass";
-          bedLp.frequency.value = 210;
+          bedLp.frequency.value = 175;
           const bedGain = ctx.createGain();
-          bedGain.gain.value = 0.42;
-          bedSrc.connect(bedLp).connect(bedGain).connect(master);
+          bedGain.gain.value = 0.16;
+          bedSrc.connect(bedHp).connect(bedLp).connect(bedGain).connect(master);
 
-          // Layer 2: Soft whisper of rising aromatic steam
+          // Layer 2: Barely-audible whisper of rising potion steam
           const steamSrc = this.makeLoopSource(ctx, "pink");
           const steamBp = ctx.createBiquadFilter();
           steamBp.type = "bandpass";
-          steamBp.frequency.value = 2100;
-          steamBp.Q.value = 0.85;
+          steamBp.frequency.value = 1150;
+          steamBp.Q.value = 1.1;
           const steamGain = ctx.createGain();
-          steamGain.gain.value = 0.045;
+          steamGain.gain.value = 0.018;
           steamSrc.connect(steamBp).connect(steamGain).connect(master);
 
-          // Layer 3: Healing, organic clusters of rising liquid bubbles
+          // Layer 3: Deep, thick, slow-simmering pewter cauldron bubbles
           const bubbleBus = ctx.createGain();
-          bubbleBus.gain.value = 0.92;
+          bubbleBus.gain.value = 1.05;
           bubbleBus.connect(master);
+
+          // Layer 4: Subdued crackle of the small flame beneath the cauldron
+          const underFireBus = ctx.createGain();
+          underFireBus.gain.value = 0.24;
+          underFireBus.connect(master);
 
           const scheduleBubbleCluster = () => {
             if (entry.active && ctx.state === "running") {
-              const count = Math.random() < 0.45 ? 1 : (Math.random() < 0.78 ? 2 : 3);
+              const count = Math.random() < 0.42 ? 1 : (Math.random() < 0.80 ? 2 : 3);
               for (let i = 0; i < count; i++) {
-                const offsetMs = i * (85 + Math.random() * 140);
+                const offsetMs = i * (110 + Math.random() * 170);
                 setTimeout(() => {
                   if (entry.active && ctx.state === "running") {
-                    this.triggerPotionBubble(ctx, bubbleBus, Math.random() < 0.48);
+                    this.triggerPotionBubble(ctx, bubbleBus, Math.random() < 0.35);
                   }
                 }, offsetMs);
               }
             }
-            const nextMs = 260 + Math.random() * 780;
+            const nextMs = 300 + Math.random() * 760;
             entry.timers[0] = setTimeout(scheduleBubbleCluster, nextMs);
+          };
+          const scheduleUnderFlame = () => {
+            if (entry.active && ctx.state === "running") {
+              this.triggerFireCrackle(ctx, underFireBus, "crackle");
+            }
+            entry.timers[1] = setTimeout(scheduleUnderFlame, 420 + Math.random() * 1100);
+          };
+          const scheduleGlassClink = () => {
+            if (entry.active && ctx.state === "running") {
+              this.triggerGlassClink(ctx, master);
+            }
+            entry.timers[2] = setTimeout(scheduleGlassClink, 5500 + Math.random() * 8500);
           };
           entry.startSchedulers = () => {
             if (!entry.timers[0]) scheduleBubbleCluster();
+            if (!entry.timers[1]) scheduleUnderFlame();
+            if (!entry.timers[2]) scheduleGlassClink();
           };
           entry.stoppers.push(() => { bedSrc.stop(); steamSrc.stop(); });
 
         } else if (ch === "hearth") {
-          // Layer 1: Deep glowing embers & chimney draft warmth
+          // Fireplace focused on crisp, cosy wood crackling & snapping (very low background rumble)
           const rumbleSrc = this.makeLoopSource(ctx, "brown");
+          const rumbleHp = ctx.createBiquadFilter();
+          rumbleHp.type = "highpass";
+          rumbleHp.frequency.value = 55;
           const rumbleLp = ctx.createBiquadFilter();
           rumbleLp.type = "lowpass";
-          rumbleLp.frequency.value = 165;
+          rumbleLp.frequency.value = 135;
           const rumbleGain = ctx.createGain();
-          rumbleGain.gain.value = 0.75;
-          rumbleSrc.connect(rumbleLp).connect(rumbleGain).connect(master);
+          rumbleGain.gain.value = 0.14;
+          rumbleSrc.connect(rumbleHp).connect(rumbleLp).connect(rumbleGain).connect(master);
 
-          // Layer 2: Soft organic flame lick (irregular multi-frequency flutter)
+          // Very soft, whisper-light flame lick (no heavy noise floor)
           const flameSrc = this.makeLoopSource(ctx, "pink");
           const flameBp = ctx.createBiquadFilter();
           flameBp.type = "bandpass";
-          flameBp.frequency.value = 340;
-          flameBp.Q.value = 1.1;
+          flameBp.frequency.value = 280;
+          flameBp.Q.value = 1.3;
           const flameGain = ctx.createGain();
-          flameGain.gain.value = 0.14;
+          flameGain.gain.value = 0.045;
           flameSrc.connect(flameBp).connect(flameGain).connect(master);
 
           const scheduleFlameSwell = () => {
             if (entry.active && ctx.state === "running") {
               const now = ctx.currentTime;
-              const dur = 0.45 + Math.random() * 1.1;
-              flameBp.frequency.setTargetAtTime(240 + Math.random() * 240, now, dur * 0.4);
-              flameGain.gain.setTargetAtTime(0.08 + Math.random() * 0.13, now, dur * 0.4);
+              const dur = 0.5 + Math.random() * 1.2;
+              flameBp.frequency.setTargetAtTime(220 + Math.random() * 180, now, dur * 0.45);
+              flameGain.gain.setTargetAtTime(0.025 + Math.random() * 0.045, now, dur * 0.45);
             }
-            entry.timers[0] = setTimeout(scheduleFlameSwell, 420 + Math.random() * 900);
+            entry.timers[0] = setTimeout(scheduleFlameSwell, 480 + Math.random() * 950);
           };
 
-          // Layer 3: Crisp dry oak crackles & occasional warm log pops
+          // Primary layer: lively, crisp dry oak crackles, snaps & warm ember pops
           const crackleBus = ctx.createGain();
-          crackleBus.gain.value = 0.85;
+          crackleBus.gain.value = 1.28;
           crackleBus.connect(master);
 
-          const scheduleCrackle = () => {
+          const scheduleFineCrackles = () => {
             if (entry.active && ctx.state === "running") {
-              const burst = Math.random() < 0.35 ? (2 + Math.floor(Math.random() * 3)) : 1;
+              const burst = Math.random() < 0.45 ? (2 + Math.floor(Math.random() * 4)) : 1;
               for (let i = 0; i < burst; i++) {
                 setTimeout(() => {
                   if (entry.active && ctx.state === "running") {
-                    this.triggerFireCrackle(ctx, crackleBus, Math.random() < 0.22);
+                    const r = Math.random();
+                    const kind = r < 0.16 ? "pop" : (r < 0.52 ? "snap" : "crackle");
+                    this.triggerFireCrackle(ctx, crackleBus, kind);
                   }
-                }, i * (22 + Math.random() * 65));
+                }, i * (16 + Math.random() * 48));
               }
             }
-            entry.timers[1] = setTimeout(scheduleCrackle, 140 + Math.random() * 880);
+            entry.timers[1] = setTimeout(scheduleFineCrackles, 75 + Math.random() * 340);
           };
           entry.startSchedulers = () => {
             if (!entry.timers[0]) scheduleFlameSwell();
-            if (!entry.timers[1]) scheduleCrackle();
+            if (!entry.timers[1]) scheduleFineCrackles();
           };
           entry.stoppers.push(() => { rumbleSrc.stop(); flameSrc.stop(); });
 
