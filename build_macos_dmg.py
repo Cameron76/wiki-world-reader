@@ -77,9 +77,10 @@ def generate_app_icon(icns_path: Path) -> None:
 
 def build_app(icns_path: Path) -> Path:
     """Bundle standalone .app using PyInstaller."""
-    pyinstaller = Path(sys.executable).parent / "pyinstaller"
     cmd = [
-        str(pyinstaller),
+        sys.executable,
+        "-m",
+        "PyInstaller",
         "--noconfirm",
         "--clean",
         "--windowed",

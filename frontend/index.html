@@ -5041,9 +5041,42 @@
       if (entries.length === 0) { list.innerHTML = `<div class="parch-card p-5 text-center text-[15.5px]">Your satchel is empty. Click any ribbon on the map to visit a shop!</div>`; return; }
       list.innerHTML = entries.map((e) => {
         const isMed = e.item.type === "medicine" || e.item.type === "brewed_potion" || e.item.healthRestore;
-        return `<div class="parch-card p-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div><div class="text-[16.5px] font-bold">${e.item.name} &times; ${e.qty}</div><div class="text-[14px] text-[#6b523a]">${e.item.desc}</div></div>
-          <div class="flex items-center gap-2">
+        const liveCatalog = findItemAndShop(e.item.id);
+        const recipeIds = (Array.isArray(e.item.unlocksRecipes) && e.item.unlocksRecipes.length)
+          ? e.item.unlocksRecipes
+          : (liveCatalog && Array.isArray(liveCatalog.item.unlocksRecipes) ? liveCatalog.item.unlocksRecipes : []);
+        let recipeBlockHtml = "";
+        if (recipeIds.length > 0) {
+          const matchedRecipes = recipeIds
+            .map((rid) => RECIPES.find((r) => r.id === rid))
+            .filter(Boolean);
+          if (matchedRecipes.length > 0) {
+            recipeBlockHtml = `<div class="mt-2.5 pt-2 border-t border-[#b58f5d]/45 space-y-2">
+              <div class="text-[11.5px] font-bold uppercase tracking-[0.12em] text-[#78291f]" style="font-family: var(--font-display);">✦ Contained Potion Formulae &amp; Required Ingredients ✦</div>
+              ${matchedRecipes.map((rec) => {
+                const ingChips = rec.ingredients.map((req) => {
+                  const found = findItemAndShop(req.id);
+                  const have = state.inventory[req.id] ? state.inventory[req.id].qty : 0;
+                  const ok = have >= req.qty;
+                  const ingName = found ? found.item.name : req.id;
+                  const shopTag = found && found.shop ? ` · @ ${found.shop.shortName}` : "";
+                  return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm border text-[12.5px] ${ok ? "border-[#2c5f44]/45 bg-[#e4f0e4]/75 text-[#224d36] font-bold" : "border-[#8c372d]/35 bg-[#f7ece2]/80 text-[#7d2e24]"}">${ok ? "✓" : "✗"} ${ingName} (${have}/${req.qty})<span class="opacity-75 text-[11.5px]">${shopTag}</span></span>`;
+                }).join("");
+                return `<div class="bg-[#efe2c4]/65 border border-[#b58f5d]/40 px-2.5 py-2 rounded-sm">
+                  <div class="text-[14.5px] font-bold text-[#3a2515]">${rec.name}</div>
+                  <div class="flex flex-wrap gap-1.5 mt-1">${ingChips}</div>
+                </div>`;
+              }).join("")}
+            </div>`;
+          }
+        }
+        return `<div class="parch-card p-3.5 flex flex-wrap items-start justify-between gap-3">
+          <div class="flex-1 min-w-[260px]">
+            <div class="text-[16.5px] font-bold">${e.item.name} &times; ${e.qty}</div>
+            <div class="text-[14px] text-[#6b523a]">${e.item.desc}</div>
+            ${recipeBlockHtml}
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
             ${isMed ? `<button data-use-med="${e.item.id}" class="btn-floo">Take (+${e.item.healthRestore || 3} HP)</button>` : ""}
             ${e.item.pages ? `<button data-read-book="${e.item.id}" class="btn-parch">Read Book</button>` : ""}
             <a href="${WIKI_BASE + e.item.wikiSlug}" target="_blank" rel="noopener noreferrer" class="btn-parch no-underline">Wiki</a>
