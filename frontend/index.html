@@ -863,6 +863,138 @@
     }
     .modal-backdrop.hidden { display: none; }
 
+    /* =====================================================================
+       POTION CRAFT-INSPIRED INTERACTIVE CAULDRON WORKBENCH & SNAPE CHALKBOARD
+       ===================================================================== */
+    .snape-chalkboard {
+      background:
+        radial-gradient(ellipse at 35% 30%, rgba(255, 255, 255, 0.05) 0%, transparent 65%),
+        linear-gradient(180deg, #232a25 0%, #191f1b 100%);
+      border: 4px solid #593a1e;
+      outline: 1px solid rgba(210, 178, 126, 0.45);
+      outline-offset: -6px;
+      border-radius: 3px;
+      box-shadow:
+        inset 0 0 28px rgba(0, 0, 0, 0.62),
+        0 6px 18px rgba(32, 18, 6, 0.35);
+      color: #ebe8dc;
+      font-family: "IM Fell English", Georgia, serif;
+      position: relative;
+    }
+    .chalk-text {
+      color: #f5f2e6;
+      text-shadow: 0 0 2px rgba(255, 255, 240, 0.28);
+      font-style: normal;
+      letter-spacing: 0.01em;
+    }
+    .chalk-hand {
+      color: #f7f4e8;
+      text-shadow: 0 0 2px rgba(255, 255, 240, 0.3);
+      font-style: italic;
+    }
+    .chalk-done {
+      color: #a9d4b1;
+      text-decoration: line-through;
+      opacity: 0.82;
+    }
+    .pc-canvas-wrap {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(252, 241, 214, 0.92) 0%, rgba(226, 198, 148, 0.96) 72%, rgba(196, 160, 108, 0.98) 100%);
+      border: 2px solid #724e2b;
+      outline: 1px solid rgba(132, 92, 50, 0.45);
+      outline-offset: -5px;
+      border-radius: 3px;
+      box-shadow: inset 0 0 24px rgba(74, 44, 14, 0.22);
+      position: relative;
+      user-select: none;
+    }
+    .pc-heat-track {
+      position: relative;
+      height: 15px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #cfc1a5 0%, #c4b08a 53%, #4e7d5a 55%, #4e7d5a 80%, #a4493c 86%, #83291e 100%);
+      border: 1.5px solid #6b4c2d;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+    }
+    .pc-stepper {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #ead8b5;
+      border: 1.5px solid #967044;
+      border-radius: 2px;
+      padding: 8px 14px;
+    }
+    .pc-step-pill {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 3px 10px;
+      border-radius: 2px;
+      border: 1px solid rgba(114, 78, 43, 0.35);
+      color: #7c6246;
+      background: rgba(250, 242, 224, 0.5);
+      opacity: 0.55;
+      transition: all 0.2s ease;
+    }
+    .pc-step-pill.active {
+      opacity: 1;
+      color: #fdf6e6;
+      background: #78291f;
+      border-color: #541911;
+      box-shadow: 0 2px 6px rgba(90, 26, 18, 0.28);
+    }
+    .pc-step-pill.done {
+      opacity: 0.9;
+      color: #265638;
+      background: #dce9dc;
+      border-color: #5e8f6e;
+    }
+    .pc-next-cue {
+      background: linear-gradient(180deg, #98362a 0%, #6d2118 100%) !important;
+      color: #fdf5e4 !important;
+      border-color: #d9b679 !important;
+      box-shadow: 0 0 0 2.5px rgba(217, 182, 121, 0.72), 0 4px 12px rgba(108, 32, 22, 0.36) !important;
+      animation: pcCuePulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pcCuePulse {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(217, 182, 121, 0.65), 0 3px 10px rgba(108, 32, 22, 0.30); }
+      50% { box-shadow: 0 0 0 4px rgba(217, 182, 121, 0.95), 0 4px 16px rgba(120, 38, 26, 0.48); }
+    }
+    .pc-panel-dim {
+      opacity: 0.56;
+      transition: opacity 0.2s ease;
+    }
+    .pc-heat-needle {
+      position: absolute;
+      top: -2px;
+      bottom: -2px;
+      width: 5px;
+      background: #fff7e2;
+      border: 1px solid #2b180b;
+      box-shadow: 0 0 6px rgba(255, 240, 190, 0.9);
+      transform: translateX(-50%);
+      transition: left 0.08s linear;
+    }
+    .snape-voice-box {
+      background: linear-gradient(180deg, #212426 0%, #16181a 100%);
+      border: 1.8px solid #8a8f96;
+      outline: 1px solid rgba(196, 206, 214, 0.28);
+      outline-offset: -4px;
+      color: #e6e4dc;
+      border-radius: 3px;
+      box-shadow: 0 6px 18px rgba(15, 18, 22, 0.38), inset 0 0 16px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .snape-voice-box.pulse {
+      border-color: #d8c38c;
+      box-shadow: 0 0 14px rgba(216, 195, 140, 0.38), inset 0 0 16px rgba(0, 0, 0, 0.45);
+    }
+
     /* Double-ruled antique header divider */
     .vintage-divider {
       border-bottom: 3px double #997347;
@@ -1140,6 +1272,7 @@
     <!-- COMPACT FLOATING CORNER ACTION DOCK -->
     <div class="corner-dock">
       <button id="btn-open-satchel" class="btn-parch">Satchel (<span id="hud-bag-count">0</span>)</button>
+      <button id="btn-open-suitcase" class="btn-parch">Suitcase (<span id="hud-creature-count">0</span>)<span id="suitcase-ready-dot" class="hidden ml-1 px-1.5 border border-[#d9b679] bg-[#2c5f44] text-[#fdf4e3] text-[10px]">✦</span></button>
       <button id="btn-open-compendium" class="btn-parch">Compendium (<span id="hud-compendium-pct">0%</span>)<span id="compendium-dot" class="hidden ml-1 px-1.5 border border-[#d9b679] bg-[#7c271e] text-[#fdf4e3] text-[10px]">✦</span></button>
       <button id="btn-open-owlpost" class="btn-parch">Owl Post (<span id="hud-owl-count">0</span>)</button>
       <button id="btn-open-rumour" class="btn-parch">Rumour <span id="rumour-dot" class="ml-1 px-1.5 border border-[#d9b679] bg-[#7c271e] text-[#fdf4e3] text-[10.5px]">!</span></button>
@@ -1218,6 +1351,173 @@
         </div>
       </div>
       <div id="owlpost-body" class="mt-3.5 overflow-y-auto pr-1 flex-1 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- POP-UP: NEWT'S BRASS-LATCHED SUITCASE (CREATURE SANCTUARY & OUTINGS) -->
+  <div id="modal-suitcase" class="modal-backdrop hidden">
+    <div class="parch-panel w-full max-w-4xl max-h-[88vh] flex flex-col p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 vintage-divider pb-3 flex-shrink-0">
+        <div>
+          <div class="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#78291f]" style="font-family: var(--font-display);">✦ Muggle-Worthy Brass Latch · Magizoology Sanctuary ✦</div>
+          <h2 class="text-2xl font-bold leading-tight mt-0.5">Traveller's Creature Suitcase</h2>
+          <p class="text-[14px] italic opacity-85 mt-0.5">Feed, soothe, and bond with your magical companions—then send them on real-time field outings for coins, rare herbs &amp; owl post bonuses.</p>
+        </div>
+        <button data-close-modal="modal-suitcase" class="btn-primary py-1.5 px-3 text-[12.5px]">Latch Suitcase (Esc)</button>
+      </div>
+      <div id="suitcase-summary" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3.5 flex-shrink-0"></div>
+      <div id="suitcase-body" class="mt-3.5 overflow-y-auto pr-1 flex-1 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- POP-UP: MARAUDER'S MAP INTERACTIVE STREET ENCOUNTER MODAL -->
+  <div id="modal-encounter" class="modal-backdrop hidden">
+    <div class="parch-panel w-full max-w-2xl max-h-[88vh] flex flex-col p-6">
+      <div class="flex items-start justify-between gap-3 vintage-divider pb-3 flex-shrink-0">
+        <div class="flex items-center gap-3">
+          <div id="encounter-seal" class="w-11 h-11 rounded-full flex items-center justify-center font-bold text-[15px] text-[#fdf3de] border-2 border-[#d9b679] shadow-md flex-shrink-0" style="font-family: var(--font-crest); background: radial-gradient(circle at 35% 30%, #9b3328 0%, #631d15 100%);">MM</div>
+          <div>
+            <div id="encounter-eyebrow" class="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#78291f]" style="font-family: var(--font-display);">✦ Marauder's Map Street Encounter ✦</div>
+            <h2 id="encounter-title" class="text-xl sm:text-2xl font-bold leading-tight mt-0.5"></h2>
+          </div>
+        </div>
+        <button data-close-modal="modal-encounter" class="btn-parch py-1 px-2.5 text-[12px]">Step Back (Esc)</button>
+      </div>
+      <div id="encounter-body" class="mt-3.5 overflow-y-auto pr-1 flex-1 space-y-3.5"></div>
+    </div>
+  </div>
+
+  <!-- POP-UP: POTION CRAFT-INSPIRED INTERACTIVE CAULDRON WORKBENCH -->
+  <div id="modal-potion-craft" class="modal-backdrop hidden">
+    <div class="parch-panel w-full max-w-[1280px] max-h-[94vh] flex flex-col px-5 py-3.5">
+      <!-- Top Workbench Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 vintage-divider pb-2.5 flex-shrink-0">
+        <div class="min-w-0">
+          <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#78291f]" style="font-family: var(--font-display);">✦ Apothecary Workbench · Potion Craft Studio ✦</div>
+          <div class="flex items-baseline gap-3 flex-wrap">
+            <h2 id="pc-recipe-title" class="text-2xl sm:text-[26px] font-bold leading-tight">Potion Workbench</h2>
+            <span id="pc-quality-badge" class="text-[14px] font-bold px-3 py-0.5 rounded-sm border border-[#9c7444] bg-[#efe2c4] text-[#5c3e1e]">Craft Quality: 0%</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <button id="pc-btn-bottle" class="btn-parch py-1.5 px-4 text-[14px]" disabled>Bottle Potion ✓</button>
+          <button id="pc-btn-cancel" class="btn-parch py-1.5 px-3 text-[13px] opacity-80">Empty</button>
+          <button data-close-modal="modal-potion-craft" class="btn-parch py-1.5 px-3 text-[13.5px]">Step Away (Esc)</button>
+        </div>
+      </div>
+
+      <!-- CLEAR 5-STEP PROGRESS STRIP & SINGLE CURRENT INSTRUCTION -->
+      <div class="pc-stepper mt-2.5 flex-shrink-0">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span id="pc-step-1" class="pc-step-pill active">1. Prep &amp; Add</span>
+          <span class="text-[#8a6a44] text-[12px]">→</span>
+          <span id="pc-step-2" class="pc-step-pill">2. Simmer</span>
+          <span class="text-[#8a6a44] text-[12px]">→</span>
+          <span id="pc-step-3" class="pc-step-pill">3. Stir</span>
+          <span class="text-[#8a6a44] text-[12px]">→</span>
+          <span id="pc-step-4" class="pc-step-pill">4. Wave Wand</span>
+          <span class="text-[#8a6a44] text-[12px]">→</span>
+          <span id="pc-step-5" class="pc-step-pill">5. Bottle</span>
+        </div>
+        <div id="pc-now-instruction" class="text-[15px] font-bold text-[#6e2219]">▶ STEP 1: Select a reagent to prepare it.</div>
+      </div>
+
+      <!-- 3-Column Alchemist Bench -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 mt-2.5 flex-1 min-h-0 overflow-y-auto pr-0.5">
+        <!-- LEFT (4 cols): Professor Snape's Slate Chalkboard -->
+        <div class="md:col-span-4 flex flex-col min-h-0">
+          <div id="pc-chalkboard" class="snape-chalkboard p-3.5 flex-1 flex flex-col justify-between overflow-y-auto">
+            <div>
+              <h3 id="pc-chalk-name" class="chalk-hand text-[20px] font-bold border-b border-[#d9d5c5]/35 pb-1 leading-tight"></h3>
+              <div class="mt-2">
+                <div class="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#c7d4c5] mb-1" style="font-family: var(--font-display);">I. Reagents</div>
+                <ul id="pc-chalk-ingredients" class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[14.5px] leading-snug"></ul>
+              </div>
+              <div class="mt-2.5">
+                <div class="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#c7d4c5] mb-1" style="font-family: var(--font-display);">II. Preparation Notes</div>
+                <ol id="pc-chalk-steps" class="space-y-1.5 text-[14.5px] leading-snug chalk-text list-decimal pl-4"></ol>
+              </div>
+            </div>
+            <div id="pc-chalk-checklist" class="mt-2.5 pt-2 border-t border-[#d9d5c5]/25 text-[13.5px] font-semibold flex flex-wrap gap-x-3 gap-y-0.5 text-[#dde3d8]"></div>
+          </div>
+        </div>
+
+        <!-- CENTER (4 cols): Interactive Woodcut Canvas Cauldron + Heat + Stirring -->
+        <div class="md:col-span-4 flex flex-col gap-2">
+          <div class="pc-canvas-wrap p-2 flex flex-col items-center">
+            <canvas id="pc-canvas" width="380" height="285" class="w-full max-w-[360px] h-auto cursor-grab active:cursor-grabbing"></canvas>
+            <div class="w-full px-2 pb-1">
+              <div class="flex justify-between text-[13.5px] font-bold text-[#5a3d22] mb-1">
+                <span>🔥 Hearth Heat</span>
+                <span id="pc-heat-label">Cold (15%)</span>
+              </div>
+              <div class="pc-heat-track">
+                <div id="pc-heat-needle" class="pc-heat-needle" style="left: 15%;"></div>
+              </div>
+              <div class="flex justify-between text-[11.5px] text-[#6d4f32] mt-0.5">
+                <span>Cold</span><span class="text-[#265f3a] font-bold">Simmer (55–80%)</span><span class="text-[#8a251a] font-bold">Scorch!</span>
+              </div>
+            </div>
+          </div>
+          <!-- Interactive Bellows, Water Ladle, Stirring & Wand Wave Controls -->
+          <div id="pc-controls-card" class="parch-card p-2.5 space-y-2">
+            <div class="grid grid-cols-3 gap-1.5">
+              <button id="pc-btn-bellows" class="btn-parch py-1.5 px-1.5 text-[12.5px]" title="Hold or click to stoke the coals">🔥 Bellows</button>
+              <button id="pc-btn-water" class="btn-parch py-1.5 px-1.5 text-[12.5px]" title="Splash cool spring water if overheating">💧 Cool</button>
+              <button id="pc-btn-wand" class="btn-parch py-1.5 px-1.5 text-[12.5px]" title="Wave your wand over the cauldron to bind the magic" disabled>✨ Wand</button>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-[#b58f5d]/40">
+              <span id="pc-stir-status" class="text-[13.5px] font-bold text-[#4a321d]">Drag in cauldron to stir!</span>
+              <div class="flex gap-1.5">
+                <button id="pc-btn-stir-ccw" class="btn-parch py-1 px-2.5 text-[12.5px]" title="Stir Counter-Clockwise">↺ CCW</button>
+                <button id="pc-btn-stir-cw" class="btn-parch py-1 px-2.5 text-[12.5px]" title="Stir Clockwise">↻ CW</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT (4 cols): Ingredients Shelf + Multi-Tool Alchemist Prep Bench -->
+        <div class="md:col-span-4 flex flex-col gap-2.5">
+          <!-- Ingredients Tray -->
+          <div id="pc-tray-card" class="parch-card p-3">
+            <div class="text-[12px] font-bold uppercase tracking-[0.14em] text-[#78291f] mb-2" style="font-family: var(--font-display);">✦ Apothecary Tray ✦</div>
+            <div id="pc-ingredients-tray" class="space-y-1.5 max-h-[225px] overflow-y-auto pr-0.5"></div>
+          </div>
+
+          <!-- Interactive Multi-Tool Prep Bench (Mortar / Silver Knife / Brass Dropper) -->
+          <div id="pc-mortar-card" class="parch-card p-3">
+            <div class="flex items-center justify-between mb-1.5">
+              <span id="pc-prep-title" class="text-[12px] font-bold uppercase tracking-[0.14em] text-[#78291f]" style="font-family: var(--font-display);">✦ Reagent Prep Bench ✦</span>
+              <span id="pc-mortar-pct" class="text-[13.5px] font-bold text-[#2c5f44]">Empty</span>
+            </div>
+            <div id="pc-mortar-box" class="bg-[#ead7b3]/70 border border-[#a88252]/60 rounded-sm p-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div id="pc-mortar-item" class="text-[15.5px] font-bold text-[#3f2814] truncate">Pick a reagent above</div>
+                <span id="pc-prep-hint" class="text-[12px] italic text-[#6d4e2c] shrink-0"></span>
+              </div>
+              <div class="task-mini-track"><div id="pc-mortar-fill" class="task-mini-fill" style="width:0%"></div></div>
+              <div class="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
+                <div class="flex gap-1">
+                  <button id="pc-btn-grind" class="btn-parch py-1 px-2 text-[12px]" title="Crush in Stone Mortar" disabled>⚗ Crush</button>
+                  <button id="pc-btn-slice" class="btn-parch py-1 px-2 text-[12px]" title="Slice with Silver Knife" disabled>🔪 Slice</button>
+                  <button id="pc-btn-measure" class="btn-parch py-1 px-2 text-[12px]" title="Measure Drops with Phial" disabled>💧 Measure</button>
+                </div>
+                <button id="pc-btn-pour" class="btn-parch py-1 px-2.5 text-[12.5px]" disabled>Add to Pot →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLASSIC RPG-STYLE PROFESSOR SNAPE DIALOGUE BOX (ALWAYS VISIBLE AT BOTTOM) -->
+      <div id="pc-snape-box" class="snape-voice-box mt-3 px-4 py-3 flex-shrink-0">
+        <div class="flex items-baseline gap-3">
+          <span class="text-[13px] font-bold uppercase tracking-[0.1em] text-[#dfd1a6] shrink-0 border-r border-[#8a8f96]/45 pr-3" style="font-family: var(--font-display);">Professor Snape</span>
+          <p id="pc-snape-quote" class="text-[16px] italic leading-snug text-[#f5f2e8] flex-1">
+            “There will be no foolish wand-waving or silly incantations at this bench. Read the slate, crush your reagents properly, and do not embarrass yourself.”
+          </p>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2802,7 +3102,7 @@
 
     function spawnWalker() {
       const hasActiveEgg = activeWalkers.some((w) => w.isEaster);
-      const isEaster = !hasActiveEgg && Math.random() < 0.18;
+      const isEaster = !hasActiveEgg && Math.random() < 0.30;
       const easterMeta = isEaster ? pickRareEasterEgg(state.region) : null;
       const label = isEaster ? easterMeta.label : pickUniqueOrdinaryName();
 
@@ -2821,15 +3121,14 @@
       ribbon.style.left = `${startPt.x}%`;
       ribbon.style.top = `${startPt.y}%`;
       if (isEaster && easterMeta) {
-        ribbon.style.zIndex = "15";
-        ribbon.title = "Rare Marauder's Map Sighting! Click to record in Chronicle.";
+        ribbon.style.zIndex = "16";
+        ribbon.title = "Rare Marauder's Map Sighting! Click to step closer for an interactive street encounter.";
         ribbon.addEventListener("click", (ev) => {
           ev.stopPropagation();
           recordCompendium("sightings", easterMeta.id);
-          pushLog(easterMeta.note);
-          showToast(easterMeta.note);
-          renderAll();
+          openStreetEncounterModal(easterMeta);
           saveState();
+          renderHUD();
         });
       }
       layer.appendChild(ribbon);
@@ -2871,7 +3170,7 @@
     }
 
     function anyModalOpen() {
-      return ["modal-shop", "modal-satchel", "modal-compendium", "modal-letter", "modal-owlpost", "modal-rumour", "modal-chronicle", "modal-reader", "modal-sync", "modal-floo", "modal-dead", "transit-overlay"]
+      return ["modal-shop", "modal-satchel", "modal-suitcase", "modal-encounter", "modal-potion-craft", "modal-compendium", "modal-letter", "modal-owlpost", "modal-rumour", "modal-chronicle", "modal-reader", "modal-sync", "modal-floo", "modal-dead", "transit-overlay"]
         .some((id) => !document.getElementById(id).classList.contains("hidden"));
     }
 
@@ -3046,6 +3345,9 @@
       if (!s.owlRapport || typeof s.owlRapport !== "object") s.owlRapport = {};
       if (typeof s.owlCompletedTotal !== "number") s.owlCompletedTotal = 0;
       if (!s.ambience || typeof s.ambience !== "object") s.ambience = { hearth: 0, rain: 0, cauldron: 0, wind: 0 };
+      if (!s.creatures || typeof s.creatures !== "object") s.creatures = {};
+      if (typeof s.creatureOutingsTotal !== "number") s.creatureOutingsTotal = 0;
+      if (typeof s.encountersCompleted !== "number") s.encountersCompleted = 0;
       if (!s.compendium || typeof s.compendium !== "object") {
         s.compendium = base;
         return;
@@ -3055,6 +3357,806 @@
           s.compendium[k] = base[k];
         }
       }
+    }
+
+    // =========================================================================
+    // #1 NEWT'S BRASS-LATCHED SUITCASE (CREATURE SANCTUARY & REAL-TIME OUTINGS)
+    // =========================================================================
+    const SUITCASE_FORAGE_HERBS = [
+      "ing_dittany", "ing_fluxweed", "ing_lacewing", "ing_knotgrass",
+      "ing_valerian", "ing_moonstone", "ing_mistletoe_berries", "ing_wiggentree_bark"
+    ];
+
+    function isCreatureItem(item) {
+      if (!item) return false;
+      if (item.type === "pet" || item.type === "creature") return true;
+      const id = String(item.id || "");
+      return id.startsWith("owl_") || id.startsWith("pet_") || id.startsWith("cr_") || id === "bm_dragon_egg";
+    }
+
+    function getOwnedCreatures() {
+      return Object.values(state.inventory).filter((e) => e && e.qty > 0 && isCreatureItem(e.item));
+    }
+
+    function getCreatureArchetype(item) {
+      const id = String(item.id || "").toLowerCase();
+      const name = String(item.name || "").toLowerCase();
+      if (id.startsWith("owl_") || name.includes("owl")) {
+        return {
+          kind: "owl", habitat: "Highland Owlery Perch", treat: "Crispy Owl Treats & Dried Mice",
+          outingTitle: "Express Highland Post Run", outingMins: 10,
+          outingDesc: "Carries urgent wizarding dispatches across Britain for extra Sickles & Floo Powder."
+        };
+      }
+      if (name.includes("niffler") || name.includes("leprechaun")) {
+        return {
+          kind: "shiny", habitat: "Velvet Coin-Lined Burrow", treat: "Polished Brass Buttons & Roasted Chestnuts",
+          outingTitle: "Scour Diagon Alley Cobblestones", outingMins: 12,
+          outingDesc: "Sniffs out dropped Sickles, stray Galleons, and gleaming trinkets along the lanes."
+        };
+      }
+      if (name.includes("bowtruckle") || name.includes("mooncalf") || name.includes("fairy") || name.includes("streeler") || name.includes("toad")) {
+        return {
+          kind: "woodland", habitat: "Mossy Wand-Tree Glade", treat: "Fresh Woodlice & Silver Dewdrops",
+          outingTitle: "Forage Forbidden Forest Edge", outingMins: 15,
+          outingDesc: "Gathers fresh canonical potion herbs & reagents straight into your Satchel."
+        };
+      }
+      return {
+        kind: "beast", habitat: "Enchanted Meadow Enclosure", treat: "Warm Spiced Milk & Honey Biscuits",
+        outingTitle: "Explore Magical Sanctuary Trails", outingMins: 14,
+        outingDesc: "Explores hidden magical clearings, returning with found Sickles & rare botanicals."
+      };
+    }
+
+    function getCreatureBondRank(bond) {
+      if (bond >= 70) return "Soulbound Companion ✦";
+      if (bond >= 30) return "Trusted Familiar";
+      return "Shy Companion";
+    }
+
+    function getCreatureProfile(itemId) {
+      ensureCompendiumShape(state);
+      if (!state.creatures[itemId]) {
+        state.creatures[itemId] = { bond: 10, mood: "Content", lastFedMs: 0, lastGroomedMs: 0, outing: null };
+      }
+      const p = state.creatures[itemId];
+      if (typeof p.bond !== "number") p.bond = 10;
+      if (!p.mood) p.mood = "Content";
+      return p;
+    }
+
+    function addItemToSatchelById(itemId, qty = 1) {
+      const found = findItemAndShop(itemId);
+      if (!found) return null;
+      if (!state.inventory[itemId]) state.inventory[itemId] = { qty: 0, item: found.item };
+      state.inventory[itemId].qty += qty;
+      return found.item;
+    }
+
+    function feedCreature(itemId) {
+      const entry = state.inventory[itemId];
+      if (!entry || entry.qty <= 0) return;
+      const prof = getCreatureProfile(itemId);
+      const now = Date.now();
+      if (prof.lastFedMs && now - prof.lastFedMs < 10 * 60 * 1000) {
+        const rem = Math.ceil((10 * 60 * 1000 - (now - prof.lastFedMs)) / 60000);
+        showToast(`${entry.item.name} is already full! Try again in ~${rem} min.`);
+        return;
+      }
+      const cost = 15;
+      if (state.knuts < cost) { showToast("You need 15 Knuts for a fresh creature treat."); return; }
+      const arch = getCreatureArchetype(entry.item);
+      state.knuts -= cost;
+      prof.lastFedMs = now;
+      prof.mood = "Delighted";
+      prof.bond = Math.min(100, prof.bond + 12);
+      if (prof.bond >= 30) recordCompendium("milestones", "ms_suitcase_bond");
+      playSound("coin");
+      pushLog(`Fed ${entry.item.name} ${arch.treat} inside your Suitcase (Bond ${prof.bond}/100).`);
+      showToast(`${entry.item.name} happily devours ${arch.treat}! (+12 Bond)`);
+      saveState();
+      renderAll();
+      renderSuitcaseModal();
+    }
+
+    function groomCreature(itemId) {
+      const entry = state.inventory[itemId];
+      if (!entry || entry.qty <= 0) return;
+      const prof = getCreatureProfile(itemId);
+      const now = Date.now();
+      if (prof.lastGroomedMs && now - prof.lastGroomedMs < 20 * 60 * 1000) {
+        const rem = Math.ceil((20 * 60 * 1000 - (now - prof.lastGroomedMs)) / 60000);
+        showToast(`${entry.item.name} is napping peacefully. Soothe again in ~${rem} min.`);
+        return;
+      }
+      prof.lastGroomedMs = now;
+      prof.mood = prof.bond >= 20 ? "Delighted" : "Content";
+      prof.bond = Math.min(100, prof.bond + 6);
+      if (prof.bond >= 30) recordCompendium("milestones", "ms_suitcase_bond");
+      pushLog(`Groomed and soothed ${entry.item.name} in the Suitcase sanctuary (Bond ${prof.bond}/100).`);
+      showToast(`${entry.item.name} leans into your hand contentedly. (+6 Bond)`);
+      saveState();
+      renderAll();
+      renderSuitcaseModal();
+    }
+
+    function startCreatureOuting(itemId) {
+      const entry = state.inventory[itemId];
+      if (!entry || entry.qty <= 0) return;
+      const prof = getCreatureProfile(itemId);
+      if (prof.outing) { showToast(`${entry.item.name} is already out on a field outing!`); return; }
+      const arch = getCreatureArchetype(entry.item);
+      const now = Date.now();
+      const durMs = arch.outingMins * 60 * 1000;
+      prof.outing = {
+        kind: arch.kind,
+        title: arch.outingTitle,
+        startedAtMs: now,
+        endsAtMs: now + durMs
+      };
+      pushLog(`Sent ${entry.item.name} on "${arch.outingTitle}" (${arch.outingMins} min real time).`);
+      showToast(`${entry.item.name} set off on: ${arch.outingTitle}!`);
+      saveState();
+      renderAll();
+      renderSuitcaseModal();
+    }
+
+    function claimCreatureOuting(itemId) {
+      const entry = state.inventory[itemId];
+      if (!entry || entry.qty <= 0) return;
+      const prof = getCreatureProfile(itemId);
+      if (!prof.outing) return;
+      if (Date.now() < prof.outing.endsAtMs) {
+        showToast(`${entry.item.name} hasn't returned yet!`);
+        return;
+      }
+      const kind = prof.outing.kind;
+      const bondMult = 1 + (prof.bond / 100) * 0.6;
+      const rewards = [];
+
+      if (kind === "shiny") {
+        const sickles = Math.round((4 + Math.random() * 5) * bondMult);
+        const knuts = toKnuts(0, sickles, 0);
+        state.knuts += knuts;
+        rewards.push(fmtKnuts(knuts));
+      } else if (kind === "woodland") {
+        const count = prof.bond >= 50 ? 2 : 1;
+        for (let i = 0; i < count; i++) {
+          const hid = SUITCASE_FORAGE_HERBS[Math.floor(Math.random() * SUITCASE_FORAGE_HERBS.length)];
+          const added = addItemToSatchelById(hid, 1);
+          if (added) {
+            recordCompendium("reagents", hid);
+            rewards.push(`1× ${added.name}`);
+          }
+        }
+        const bonus = toKnuts(0, 2, 0);
+        state.knuts += bonus;
+        rewards.push(fmtKnuts(bonus));
+      } else if (kind === "owl") {
+        const sickles = Math.round((3 + Math.random() * 3) * bondMult);
+        const knuts = toKnuts(0, sickles, 0);
+        state.knuts += knuts;
+        rewards.push(fmtKnuts(knuts));
+        if (Math.random() < 0.65) {
+          state.flooScoops += 1;
+          rewards.push("+1 Floo Scoop");
+        }
+      } else {
+        const sickles = Math.round((4 + Math.random() * 4) * bondMult);
+        const knuts = toKnuts(0, sickles, 0);
+        state.knuts += knuts;
+        rewards.push(fmtKnuts(knuts));
+        const hid = SUITCASE_FORAGE_HERBS[Math.floor(Math.random() * SUITCASE_FORAGE_HERBS.length)];
+        const added = addItemToSatchelById(hid, 1);
+        if (added) {
+          recordCompendium("reagents", hid);
+          rewards.push(`1× ${added.name}`);
+        }
+      }
+
+      prof.outing = null;
+      prof.bond = Math.min(100, prof.bond + 10);
+      prof.mood = "Content";
+      state.creatureOutingsTotal = (state.creatureOutingsTotal || 0) + 1;
+      if (state.creatureOutingsTotal >= 3 || prof.bond >= 30) recordCompendium("milestones", "ms_suitcase_bond");
+      if ((state.knuts + state.bankKnuts) >= toKnuts(50, 0, 0)) recordCompendium("milestones", "ms_wealth_50g");
+      playSound("coin");
+      const rewardStr = rewards.join(" · ");
+      pushLog(`${entry.item.name} returned from its field outing bearing ${rewardStr}! (+10 Bond)`);
+      showToast(`${entry.item.name} returned with ${rewardStr}!`);
+      saveState();
+      renderAll();
+      renderSuitcaseModal();
+    }
+
+    function renderSuitcaseModal() {
+      ensureCompendiumShape(state);
+      const owned = getOwnedCreatures();
+      const readyCount = owned.filter((e) => {
+        const p = state.creatures[e.item.id];
+        return p && p.outing && Date.now() >= p.outing.endsAtMs;
+      }).length;
+      const summaryEl = document.getElementById("suitcase-summary");
+      if (summaryEl) {
+        summaryEl.innerHTML = `
+          <div class="parch-card p-3"><div class="text-[12.5px] text-[#72573c] font-bold">Sanctuary Companions</div><div class="text-[17px] font-bold">${owned.length} Species</div></div>
+          <div class="parch-card p-3"><div class="text-[12.5px] text-[#72573c] font-bold">Completed Outings</div><div class="text-[17px] font-bold text-[#2c5f44]">${state.creatureOutingsTotal || 0} Runs</div></div>
+          <div class="parch-card p-3"><div class="text-[12.5px] text-[#72573c] font-bold">Ready to Welcome Back</div><div class="text-[17px] font-bold ${readyCount > 0 ? "text-[#78291f]" : "text-[#5c432b]"}">${readyCount} Returning</div></div>
+        `;
+      }
+      const bodyEl = document.getElementById("suitcase-body");
+      if (!bodyEl) return;
+      if (owned.length === 0) {
+        bodyEl.innerHTML = `
+          <div class="parch-card p-6 text-center space-y-2.5">
+            <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#78291f]" style="font-family: var(--font-display);">✦ Empty Brass-Latched Sanctuary ✦</div>
+            <h3 class="text-xl font-bold">No Magical Companions Inside Yet</h3>
+            <p class="text-[15px] italic text-[#5c422b] max-w-xl mx-auto">
+              Adopt an owl at <strong>Eeylops Owl Emporium</strong>, a familiar at <strong>Magical Menagerie</strong>, or a Bowtruckle, Mooncalf, or Niffler at <strong>Ministry-Licensed Creatures</strong>. Once adopted, every companion lives here in your enchanted Suitcase—ready to be fed, bonded with, and sent on real-time field outings!
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const now = Date.now();
+      bodyEl.innerHTML = owned.map((e) => {
+        const prof = getCreatureProfile(e.item.id);
+        const arch = getCreatureArchetype(e.item);
+        const rank = getCreatureBondRank(prof.bond);
+        let outingHtml = "";
+        if (prof.outing) {
+          const rem = Math.max(0, prof.outing.endsAtMs - now);
+          const ready = rem <= 0;
+          const total = Math.max(1000, prof.outing.endsAtMs - prof.outing.startedAtMs);
+          const pct = Math.min(100, Math.max(0, ((now - prof.outing.startedAtMs) / total) * 100));
+          outingHtml = `
+            <div class="mt-2.5 pt-2.5 border-t border-[#b58f5d]/45">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[13.5px] font-bold text-[#78291f]">${prof.outing.title}</span>
+                <span data-suitcase-cd="${e.item.id}" class="text-[13.5px] font-bold tabular-nums ${ready ? "text-[#2c5f44]" : "text-[#78291f]"}">${ready ? "RETURNED ✓" : fmtCountdownMs(rem)}</span>
+              </div>
+              <div class="task-mini-track mt-1"><div data-suitcase-fill="${e.item.id}" class="task-mini-fill" style="width:${pct.toFixed(1)}%"></div></div>
+              <div class="flex justify-end mt-2">
+                <button data-claim-outing="${e.item.id}" class="btn-floo py-1 px-3 text-[12.5px]" ${ready ? "" : "disabled"}>${ready ? "Welcome Back & Claim Finds ✓" : "Out on Field Expedition..."}</button>
+              </div>
+            </div>
+          `;
+        } else {
+          outingHtml = `
+            <div class="mt-2.5 pt-2.5 border-t border-[#b58f5d]/45 flex flex-wrap items-center justify-between gap-2">
+              <div class="text-[13px] italic text-[#5c432b] flex-1 min-w-[200px]">
+                <strong>${arch.outingTitle}</strong> (${arch.outingMins} min real) — ${arch.outingDesc}
+              </div>
+              <div class="flex flex-wrap gap-1.5 shrink-0">
+                <button data-feed-creature="${e.item.id}" class="btn-parch py-1 px-2.5 text-[12px]">Feed Treat (15K)</button>
+                <button data-groom-creature="${e.item.id}" class="btn-parch py-1 px-2.5 text-[12px]">Soothe</button>
+                <button data-start-outing="${e.item.id}" class="btn-floo py-1 px-3 text-[12px]">Send Outing</button>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="parch-card p-3.5">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="flex items-start gap-3">
+                ${renderItemThumbnail(e.item)}
+                <div>
+                  <div class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#78291f]" style="font-family: var(--font-display);">✦ ${arch.habitat} ✦</div>
+                  <div class="text-[17px] font-bold leading-snug">${e.item.name}${e.qty > 1 ? ` &times; ${e.qty}` : ""}</div>
+                  <div class="text-[13.5px] text-[#5c432b] mt-0.5">${e.item.desc}</div>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-[12.5px] font-bold text-[#2c5f44]">${rank}</div>
+                <div class="text-[12px] text-[#72573c]">Bond ${prof.bond}/100 · Mood: <strong>${prof.mood}</strong></div>
+              </div>
+            </div>
+            ${outingHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateSuitcaseCountdownsLive() {
+      const owned = getOwnedCreatures();
+      let readyCount = 0;
+      const now = Date.now();
+      const modalOpen = !document.getElementById("modal-suitcase").classList.contains("hidden");
+      for (const e of owned) {
+        const p = state.creatures && state.creatures[e.item.id];
+        if (!p || !p.outing) continue;
+        const rem = Math.max(0, p.outing.endsAtMs - now);
+        if (rem <= 0) readyCount += 1;
+        if (modalOpen) {
+          const cdEl = document.querySelector(`[data-suitcase-cd="${e.item.id}"]`);
+          const fillEl = document.querySelector(`[data-suitcase-fill="${e.item.id}"]`);
+          const btnEl = document.querySelector(`[data-claim-outing="${e.item.id}"]`);
+          const total = Math.max(1000, p.outing.endsAtMs - p.outing.startedAtMs);
+          const pct = Math.min(100, Math.max(0, ((now - p.outing.startedAtMs) / total) * 100));
+          if (cdEl) { cdEl.textContent = rem <= 0 ? "RETURNED ✓" : fmtCountdownMs(rem); }
+          if (fillEl) { fillEl.style.width = `${pct.toFixed(1)}%`; }
+          if (btnEl && rem <= 0 && btnEl.disabled) {
+            btnEl.disabled = false;
+            btnEl.textContent = "Welcome Back & Claim Finds ✓";
+          }
+        }
+      }
+      const dot = document.getElementById("suitcase-ready-dot");
+      if (dot) dot.classList.toggle("hidden", readyCount === 0);
+    }
+
+    // =========================================================================
+    // #4 MARAUDER'S MAP INTERACTIVE STREET ENCOUNTERS (11 CANON VIGNETTES)
+    // =========================================================================
+    let activeEncounterId = null;
+
+    const STREET_ENCOUNTERS = {
+      egg_arthur_lucius: {
+        seal: "AW", eyebrow: "Outside Flourish & Blotts · Diagon Alley",
+        title: "Sparks Fly Between Arthur Weasley & Lucius Malfoy",
+        story: [
+          "A stack of gilt-edged encyclopaedias topples onto the cobblestones as Arthur Weasley and Lucius Malfoy lock eyes outside Flourish & Blotts. Lucius's silver-headed cane taps impatiently against a bruised cauldron while Arthur's spectacles sit askew.",
+          "Before a full-blown scuffle draws half the street, a small brass Muggle plug rolls across the flagstones right to the toe of your boot—alongside a crumpled slip of parchment bearing an apothecary receipt."
+        ],
+        choices: [
+          {
+            label: "Return the Muggle plug to Arthur & help steady the fallen books",
+            tag: "+4S · +1 HP",
+            effect() {
+              state.knuts += toKnuts(0, 4, 0);
+              state.health = Math.min(10, state.health + 1);
+              return "Arthur beams warmly, tucking the plug safely into his waistcoat. 'Fascinating little things, plugs! Here—have a few Sickles for a butterbeer on me, and do keep clear of Lucius.' (+4S, +1 Health)";
+            }
+          },
+          {
+            label: "Quietly pocket the stray apothecary slip & step into the crowd",
+            tag: "Rare Herb",
+            effect() {
+              const added = addItemToSatchelById("ing_moonstone", 1);
+              if (added) recordCompendium("reagents", "ing_moonstone");
+              return "Hidden inside the folded receipt is a tiny paper packet of Powdered Moonstone dropped in the commotion. Nobody saw a thing. (+1 Powdered Moonstone)";
+            }
+          },
+          {
+            label: "Defuse the row with a polite Bow & offer a soothing remark",
+            tag: "+1 Floo Scoop",
+            effect() {
+              state.flooScoops += 1;
+              return "Even Lucius pauses at your impeccable manners, sweeping away with a frosty nod. The flustered Flourish & Blotts manager slips you a spare scoop of Floo Powder in gratitude. (+1 Floo Scoop)";
+            }
+          }
+        ]
+      },
+      egg_bill_fleur: {
+        seal: "B♥F", eyebrow: "Gringotts Marble Steps · Diagon Alley",
+        title: "Bill Weasley & Fleur Delacour on the Bank Steps",
+        story: [
+          "Descending the snow-white marble steps of Gringotts arm-in-arm, Bill Weasley adjusts his dragon-hide jacket while Fleur Delacour laughs softly over a translation of an ancient Egyptian curse-breaking tablet.",
+          "Seeing your curious glance at the parchment in Bill's hand, he grins. 'Care to settle a wager? Fleur swears this rune means gold, and I say it means a remarkably grumpy sphinx.'"
+        ],
+        choices: [
+          {
+            label: "Side with Bill's curse-breaker instinct about the sphinx",
+            tag: "+5S",
+            effect() {
+              state.knuts += toKnuts(0, 5, 0);
+              return "Bill laughs triumphantly and flips you five gleaming Sickles from his pouch. 'See, Fleur? Always trust the bloke who's dodged the traps!' (+5S)";
+            }
+          },
+          {
+            label: "Compliment Fleur's Beauxbatons scholarship on the gold glyph",
+            tag: "+1 HP · +3S",
+            effect() {
+              state.health = Math.min(10, state.health + 1);
+              state.knuts += toKnuts(0, 3, 0);
+              return "Fleur's eyes sparkle with delight. 'At last, someone in London wiz proper taste!' She insists on treating you to a lemon macaron and three Sickles for your travels. (+3S, +1 Health)";
+            }
+          },
+          {
+            label: "Ask Bill for a quiet tip on vault compounding & Goblin etiquette",
+            tag: "+6S Vault Bonus",
+            effect() {
+              state.bankKnuts += toKnuts(0, 6, 0);
+              return "Bill leans in and murmurs the exact Gobbledegook greeting that wins extra ledger favour. Your Gringotts Vault immediately records a 6-Sickle courtesy credit! (+6S to Gringotts Vault)";
+            }
+          }
+        ]
+      },
+      egg_fred_george: {
+        seal: "F&G", eyebrow: "Cobblestones near Gambol & Japes · Diagon Alley",
+        title: "Fred & George's Experimental Canary Cream",
+        story: [
+          "Two identical red-headed wizards dart out from an archway clutching a faintly humming tin box. 'Ah—just the discerning volunteer we were looking for!' Fred announces cheerfully, while George holds up a golden custard cream.",
+          "'Strictly harmless,' George promises with a mischievous wink. 'Well, mostly harmless. Only lasts sixty seconds and we'll pay handsomely for field notes!'"
+        ],
+        choices: [
+          {
+            label: "Sample the Canary Cream & report the exact feather-shedding notes",
+            tag: "+7S",
+            effect() {
+              state.knuts += toKnuts(0, 7, 0);
+              return "For one exhilarating minute you sprout brilliant canary-yellow plumage before moulting back in a puff of sparkles. The twins scribble furiously and press 7 Sickles into your palm! (+7S)";
+            }
+          },
+          {
+            label: "Offer an apothecary suggestion to stabilize the custard charm",
+            tag: "+1 Doxy Eggs",
+            effect() {
+              const added = addItemToSatchelById("ing_doxy_eggs", 1);
+              if (added) recordCompendium("reagents", "ing_doxy_eggs");
+              return "'Brilliant—pure genius!' Fred exclaims, trading you a spare jar of Doxy Eggs from their prototype crate in thanks. (+1 Doxy Eggs)";
+            }
+          },
+          {
+            label: "Swap rumours about hidden alley shortcuts & prank demand",
+            tag: "+1 Floo Scoop",
+            effect() {
+              state.flooScoops += 1;
+              return "George grins and hands you a pinch of emerald Floo Powder wrapped in joke-shop tissue. 'Stop by anytime—friends of ours never pay full price for mischief.' (+1 Floo Scoop)";
+            }
+          }
+        ]
+      },
+      egg_mundungus: {
+        seal: "MF", eyebrow: "Mouth of Knockturn Alley",
+        title: "Mundungus Fletcher's Rattling Canvas Sack",
+        story: [
+          "The unmistakable smell of stale pipe tobacco drifts out of the shadows of Knockturn Alley. Mundungus Fletcher glances nervously over both shoulders, lugging a suspiciously heavy sack that clanks with pewter and glass.",
+          "'Psst! Keep yer voice down, friend,' he rasps, cracking open the sack just enough to show glowing phials and tarnished silver. 'Fell off the back of a Knight Bus, swear on me mum. Fancy a quick trade?'"
+        ],
+        choices: [
+          {
+            label: "Pay 2 Sickles for a mystery bundle from the sack (No questions asked)",
+            tag: "-2S · Rare Reagent",
+            effect() {
+              const cost = toKnuts(0, 2, 0);
+              if (state.knuts >= cost) state.knuts -= cost;
+              const added = addItemToSatchelById("ing_dittany", 1);
+              if (added) recordCompendium("reagents", "ing_dittany");
+              return "Inside the battered parcel sits a pristine, sealed phial of Essence of Dittany worth far more than two Sickles. Mundungus tips his battered hat and vanishes into Knockturn Alley. (+1 Essence of Dittany)";
+            }
+          },
+          {
+            label: "Warn him an Auror patrol just passed Gringotts",
+            tag: "+5S",
+            effect() {
+              state.knuts += toKnuts(0, 5, 0);
+              return "Mundungus goes pale, tosses you five tarnished Sickles for the tip-off, and Disapparates with a sharp crack! (+5S)";
+            }
+          },
+          {
+            label: "Firmly decline and report suspicious Knockturn traffic to the Ministry desk",
+            tag: "+3S",
+            effect() {
+              state.knuts += toKnuts(0, 3, 0);
+              return "A passing Ministry watch-wizard thanks you for your vigilance and records a commendation with a modest 3-Sickle civic stipend. (+3S)";
+            }
+          }
+        ]
+      },
+      egg_newt: {
+        seal: "NS", eyebrow: "Outside Magical Menagerie · Diagon Alley",
+        title: "Newt Scamander & a Runaway Suitcase Companion",
+        story: [
+          "A tweed-coated wizard with a ruffled fringe crouches beside a rainwater drain outside Magical Menagerie, holding a brass-latched leather suitcase half-open. A tiny twig-like Bowtruckle peeks anxiously from his breast pocket.",
+          "'Oh—hallo! Terrible timing, my Niffler just slipped past the latch after a dropped Sickle,' Newt murmurs gently. 'Would you mind blocking that doorway so he doesn't startle the shopkeepers?'"
+        ],
+        choices: [
+          {
+            label: "Gently cup a shiny coin to coax the Niffler back into Newt's suitcase",
+            tag: "+15 Bond to All Creatures",
+            effect() {
+              const owned = getOwnedCreatures();
+              owned.forEach((e) => {
+                const p = getCreatureProfile(e.item.id);
+                p.bond = Math.min(100, p.bond + 15);
+                p.mood = "Delighted";
+              });
+              state.knuts += toKnuts(0, 4, 0);
+              return "The Niffler waddles right into your outstretched palm and hops happily back into the brass-latched case! Newt shares his best gentle-handling tips (boosting Bond with all your Suitcase companions) and insists you keep 4 stray Sickles the Niffler dropped. (+4S, +15 Creature Bond)";
+            }
+          },
+          {
+            label: "Ask Newt about rare herbs that soothe shy magical beasts",
+            tag: "+1 Wiggentree Bark",
+            effect() {
+              const added = addItemToSatchelById("ing_wiggentree_bark", 1);
+              if (added) recordCompendium("reagents", "ing_wiggentree_bark");
+              return "Newt's face lights up as he opens a small tin from his coat pocket and gifts you a fragrant strip of Wiggentree Bark. 'Pickett never travels without it!' (+1 Wiggentree Bark)";
+            }
+          },
+          {
+            label: "Offer to keep watch while Newt snaps the Muggle-Worthy latch shut",
+            tag: "+1 Floo Scoop · +3S",
+            effect() {
+              state.flooScoops += 1;
+              state.knuts += toKnuts(0, 3, 0);
+              return "'Much obliged—truly!' Newt clicks the brass clasp tight and presses a spare travel pouch of Floo Powder and 3 Sickles into your hand. (+1 Floo Scoop, +3S)";
+            }
+          }
+        ]
+      },
+      egg_ron_hermione: {
+        seal: "R♥H", eyebrow: "High Street · Hogsmeade Village",
+        title: "Ron Weasley & Hermione Granger Outside Honeydukes",
+        story: [
+          "Warm cinnamon air billows from Honeydukes as Ron Weasley balances a towering parcel of Sugar Quills and Fizzing Whizzbees while Hermione Granger clutches a thick leather-bound reference volume under her arm.",
+          "'Honestly, Ron, you can't eat a whole cauldron cake before lunch,' Hermione sighs, catching sight of you. 'Tell him a proper meal at The Three Broomsticks is much more sensible!'"
+        ],
+        choices: [
+          {
+            label: "Agree with Hermione & swap study notes on Hogwarts textbooks",
+            tag: "+1 Valerian Sprigs",
+            effect() {
+              const added = addItemToSatchelById("ing_valerian", 1);
+              if (added) recordCompendium("reagents", "ing_valerian");
+              return "Hermione beams and gifts you a neat pressed sprig of Valerian she had bookmarked for Potions study. Ron grumbles good-naturedly and pockets his sweets. (+1 Valerian Sprigs)";
+            }
+          },
+          {
+            label: "Defend Ron's Honeydukes feast & share a laugh in the snow",
+            tag: "+2 HP · +3S",
+            effect() {
+              state.health = Math.min(10, state.health + 2);
+              state.knuts += toKnuts(0, 3, 0);
+              return "Ron grins ear to ear and hands you a warm Pepper Imp and 3 Sickles' worth of spare sweets—warming you straight through! (+2 Health, +3S)";
+            }
+          },
+          {
+            label: "Recommend a quiet fireside table at The Three Broomsticks",
+            tag: "+1 Floo Scoop",
+            effect() {
+              state.flooScoops += 1;
+              return "Both of them agree immediately! Hermione thanks you with a spare scoop of Floo Powder for the chilly Highland journey. (+1 Floo Scoop)";
+            }
+          }
+        ]
+      },
+      egg_harry_ginny: {
+        seal: "H♥G", eyebrow: "Snowy Lane near Madam Puddifoot's · Hogsmeade",
+        title: "Harry Potter & Ginny Weasley Braving the Highland Wind",
+        story: [
+          "Turning up the narrow cobbled lane past Madam Puddifoot's steamy windows, Harry Potter adjusts his scarf against a sudden Highland gust while Ginny Weasley laughs, shaking snowflakes from her hair.",
+          "'Looking for somewhere with fewer floating paper cherubs?' Ginny teases as they spot you watching the lane. Harry grins sheepishly, rubbing his glasses clear."
+        ],
+        choices: [
+          {
+            label: "Point them toward the warm back hearth of The Three Broomsticks",
+            tag: "+5S",
+            effect() {
+              state.knuts += toKnuts(0, 5, 0);
+              return "'Lifesaver,' Harry laughs, pressing 5 Sickles into your hand to cover your own mug of Butterbeer later. (+5S)";
+            }
+          },
+          {
+            label: "Chat with Ginny about Holyhead Harpies & Quidditch broom care",
+            tag: "+2 HP",
+            effect() {
+              state.health = Math.min(10, state.health + 2);
+              return "Ginny's spirited stories about Chaser feints lift your spirits immediately—the Highland chill doesn't bother you at all. (+2 Health)";
+            }
+          },
+          {
+            label: "Share a quiet tip about a rare herb growing along the village fence",
+            tag: "+1 Fluxweed",
+            effect() {
+              const added = addItemToSatchelById("ing_fluxweed", 1);
+              if (added) recordCompendium("reagents", "ing_fluxweed");
+              return "Together you spot a hardy winter sprig of Fluxweed sheltered beneath a stone wall—Harry insists you keep it for your cauldron. (+1 Fluxweed)";
+            }
+          }
+        ]
+      },
+      egg_remus_tonks: {
+        seal: "R♥T", eyebrow: "High Street Twilight · Hogsmeade",
+        title: "Remus Lupin & Nymphadora Tonks Sharing a Quiet Stroll",
+        story: [
+          "As amber lantern-light spills across the snow of Hogsmeade High Street, Remus Lupin walks steadily beside Nymphadora Tonks, whose hair flickers cheerfully from bubblegum pink to warm chestnut in the evening breeze.",
+          "Remus notices you lingering by the lamppost and offers a gentle, tired smile. 'Cold evening for wandering, isn't it? Have a piece of chocolate—it always helps.'"
+        ],
+        choices: [
+          {
+            label: "Accept Remus's Honeydukes chocolate & chat warmly",
+            tag: "+3 HP",
+            effect() {
+              state.health = Math.min(10, state.health + 3);
+              return "Warmth spreads instantly from your fingertips to your toes. Remus's calm kindness makes the whole village feel safer. (+3 Health)";
+            }
+          },
+          {
+            label: "Ask Tonks about Auror vigilance & hidden wards around Hogsmeade",
+            tag: "+1 Floo Scoop",
+            effect() {
+              state.flooScoops += 1;
+              return "Tonks winks, her nose briefly shifting into a neat eagle beak before popping back. 'Always keep emergency Floo Powder dry in your pocket—here, take a pinch of mine!' (+1 Floo Scoop)";
+            }
+          },
+          {
+            label: "Wish them peace & leave them a quiet evening on High Street",
+            tag: "+4S",
+            effect() {
+              state.knuts += toKnuts(0, 4, 0);
+              return "Remus nods gratefully. Later at the inn, you find 4 Sickles left at the bar in your name with a neat note: 'For a warm supper.' (+4S)";
+            }
+          }
+        ]
+      },
+      egg_order_clash: {
+        seal: "⚡", eyebrow: "Shadowed Lane near The Hog's Head · Hogsmeade",
+        title: "Crimson & Emerald Sparks in the Back Lane",
+        story: [
+          "A sudden crack of Disapparition echoes behind The Hog's Head! Through the swirling mist, a hooded figure trades sharp bursts of crimson and emerald sparks with an Order scout before both vanish into the night.",
+          "Only a faint smell of ozone remains—along with a dropped leather pouch near the stone wall and a scorched Ministry badge."
+        ],
+        choices: [
+          {
+            label: "Secure the dropped Order dispatch & hand it to the village postmaster",
+            tag: "+6S",
+            effect() {
+              state.knuts += toKnuts(0, 6, 0);
+              return "The postmaster seals the message with urgent owl wax and rewards your courage with 6 Sickles from the watch fund. (+6S)";
+            }
+          },
+          {
+            label: "Inspect the shadowy corner quietly for any left-behind apothecary salvage",
+            tag: "+1 Knotgrass",
+            effect() {
+              const added = addItemToSatchelById("ing_knotgrass", 1);
+              if (added) recordCompendium("reagents", "ing_knotgrass");
+              return "Tucked beneath a loose flagstone you recover an intact bundle of Knotgrass and a whisper of underworld respect. (+1 Knotgrass)";
+            }
+          },
+          {
+            label: "Cast a quiet Shield Charm and escort nearby villagers safely indoors",
+            tag: "+1 HP · +1 Floo Scoop",
+            effect() {
+              state.health = Math.min(10, state.health + 1);
+              state.flooScoops += 1;
+              return "A relieved shopkeeper presses a scoop of Floo Powder into your hand and offers you a cup of hot tea by the door. (+1 Health, +1 Floo Scoop)";
+            }
+          }
+        ]
+      },
+      egg_luna: {
+        seal: "LL", eyebrow: "Misty Footpath near Shrieking Shack · Hogsmeade",
+        title: "Luna Lovegood Searching for Nargles",
+        story: [
+          "Wearing cork-stopper earrings and Spectrespecs tilted slightly over her nose, Luna Lovegood peers serenely into a frosted hawthorn bush along the path to the Shrieking Shack.",
+          "'Oh, hallo,' she says dreamily without turning around. 'There's a whole colony of Wrackspurts drifting toward the village today—and I'm nearly certain a Crumple-Horned Snorkack left tracks by the fence.'"
+        ],
+        choices: [
+          {
+            label: "Help Luna look for Snorkack tracks & trade notes for The Quibbler",
+            tag: "+1 Mistletoe Berries · +4S",
+            effect() {
+              const added = addItemToSatchelById("ing_mistletoe_berries", 1);
+              if (added) recordCompendium("reagents", "ing_mistletoe_berries");
+              state.knuts += toKnuts(0, 4, 0);
+              return "'How wonderfully open-minded of you!' Luna hands you a sprig of fresh Mistletoe Berries and 4 Sickles as a Quibbler contributor's honorarium. (+4S, +1 Mistletoe Berries)";
+            }
+          },
+          {
+            label: "Ask Luna what she notices about your magical companions",
+            tag: "+15 Bond to All Creatures · +1 HP",
+            effect() {
+              getOwnedCreatures().forEach((e) => {
+                const p = getCreatureProfile(e.item.id);
+                p.bond = Math.min(100, p.bond + 15);
+                p.mood = "Delighted";
+              });
+              state.health = Math.min(10, state.health + 1);
+              return "Luna smiles softly: 'Your companions are remarkably fond of you—they say your satchel smells of warm parchment.' Every creature in your Suitcase feels deeply soothed! (+15 Creature Bond, +1 Health)";
+            }
+          },
+          {
+            label: "Share a quiet moment admiring Hogwarts Castle across the valley",
+            tag: "+2 HP · +1 Floo Scoop",
+            effect() {
+              state.health = Math.min(10, state.health + 2);
+              state.flooScoops += 1;
+              return "The Highland wind feels peaceful rather than biting. Before wandering off, Luna tucks a pinch of shimmering Floo Powder into your pocket 'for when the paths feel too long.' (+2 Health, +1 Floo Scoop)";
+            }
+          }
+        ]
+      },
+      egg_hagrid: {
+        seal: "RH", eyebrow: "Outside The Hog's Head · Hogsmeade",
+        title: "Rubeus Hagrid's Suspiciously Warm Parcel",
+        story: [
+          "Enormous muddy bootprints crunch down the lane outside The Hog's Head as Rubeus Hagrid hurries past, cradling a heavy tea-towel bundle tucked inside his moleskin overcoat. A faint, warm smoke curl drifts from the cloth.",
+          "'Blimey—didn't see yeh there!' Hagrid booms softly, patting the bundle like a newborn puppy. 'Nothin' ter worry about, jus' a wee rescued creature that needed a warm hearth!'"
+        ],
+        choices: [
+          {
+            label: "Keep Hagrid's secret & offer him a sturdy hearth-cloth",
+            tag: "+15 Creature Bond · +4S",
+            effect() {
+              state.knuts += toKnuts(0, 4, 0);
+              getOwnedCreatures().forEach((e) => {
+                const p = getCreatureProfile(e.item.id);
+                p.bond = Math.min(100, p.bond + 15);
+                p.mood = "Delighted";
+              });
+              return "'Ah, yer a true friend!' Hagrid beams, pressing 4 Sickles and a handful of homemade beast-treats into your hands. (+4S, +15 Creature Bond)";
+            }
+          },
+          {
+            label: "Trade Forbidden Forest foraging stories with Hagrid",
+            tag: "+1 Lacewing Flies",
+            effect() {
+              const added = addItemToSatchelById("ing_lacewing", 1);
+              if (added) recordCompendium("reagents", "ing_lacewing");
+              return "'Good eye fer herbs, yeh have!' Hagrid fishes a tidy glass jar of Lacewing Flies out of his pocket and hands it over. (+1 Lacewing Flies)";
+            }
+          },
+          {
+            label: "Accept one of Hagrid's rock cakes & warm tea by the lane",
+            tag: "+2 HP · +1 Floo Scoop",
+            effect() {
+              state.health = Math.min(10, state.health + 2);
+              state.flooScoops += 1;
+              return "The rock cake nearly tests your molars, but the steaming tea warms your bones completely, and Hagrid shares a scoop of Floo Powder for your trip back! (+2 Health, +1 Floo Scoop)";
+            }
+          }
+        ]
+      }
+    };
+
+    function openStreetEncounterModal(easterMeta) {
+      ensureCompendiumShape(state);
+      const enc = STREET_ENCOUNTERS[easterMeta.id];
+      if (!enc) {
+        pushLog(easterMeta.note);
+        showToast(easterMeta.note);
+        return;
+      }
+      activeEncounterId = easterMeta.id;
+      document.getElementById("encounter-seal").textContent = enc.seal || "MM";
+      document.getElementById("encounter-eyebrow").textContent = `✦ ${enc.eyebrow} ✦`;
+      document.getElementById("encounter-title").textContent = enc.title;
+      document.getElementById("encounter-body").innerHTML = `
+        <div class="parch-card p-4 space-y-2.5 text-[15.5px] leading-relaxed text-[#432c19]">
+          ${enc.story.map((p) => `<p>${p}</p>`).join("")}
+        </div>
+        <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#78291f]" style="font-family: var(--font-display);">✦ Choose How to Respond ✦</div>
+        <div class="space-y-2">
+          ${enc.choices.map((ch, idx) => `
+            <button data-encounter-choice="${idx}" class="w-full text-left parch-card p-3 hover:border-[#78291f] transition cursor-pointer flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-[15px] text-[#3a2515]">${idx + 1}. ${ch.label}</span>
+              <span class="text-[12px] font-semibold px-2 py-0.5 rounded-sm border border-[#9d7548]/50 bg-[#efe2c4]/80 text-[#6e4c2a]">${ch.tag}</span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+      closeAllModals();
+      document.getElementById("modal-encounter").classList.remove("hidden");
+    }
+
+    function resolveStreetEncounter(choiceIdx) {
+      ensureCompendiumShape(state);
+      const enc = STREET_ENCOUNTERS[activeEncounterId];
+      if (!enc || !enc.choices[choiceIdx]) return;
+      const choice = enc.choices[choiceIdx];
+      const epilogue = choice.effect();
+      state.encountersCompleted = (state.encountersCompleted || 0) + 1;
+      recordCompendium("milestones", "ms_street_encounter");
+      if ((state.knuts + state.bankKnuts) >= toKnuts(50, 0, 0)) recordCompendium("milestones", "ms_wealth_50g");
+      playSound("coin");
+      pushLog(`[Street Encounter] ${enc.title}: ${epilogue}`);
+      document.getElementById("encounter-body").innerHTML = `
+        <div class="parch-card p-4 border-2 border-[#78291f]/60 space-y-2.5">
+          <div class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#2c5f44]" style="font-family: var(--font-display);">✦ Encounter Resolved ✦</div>
+          <p class="text-[15.5px] leading-relaxed text-[#3d2817]">${epilogue}</p>
+          <div class="pt-2 border-t border-[#b58f5d]/45 flex justify-end">
+            <button data-close-modal="modal-encounter" class="btn-floo py-1.5 px-4 text-[13px]">Continue Along the Map</button>
+          </div>
+        </div>
+      `;
+      activeEncounterId = null;
+      saveState();
+      renderAll();
     }
 
     // =========================================================================
@@ -3704,7 +4806,9 @@
       { id: "ms_wiki_herb", name: "Rare Botanist", shopName: "Herbology Greenhouse", wikiSlug: "Herbology", desc: "Acquire a synced Wiki herb or reagent from the Rare Herbology Conservatory." },
       { id: "ms_potion_adept", name: "Master of Ten Draughts", shopName: "The Leaky Cauldron", wikiSlug: "Cauldron", desc: "Brew 10 distinct potions (core or Wiki archive) at The Leaky Cauldron." },
       { id: "ms_grand_collector", name: "Wizarding Archivist", shopName: "Traveller's Compendium", wikiSlug: "Hogwarts_Library", desc: "Record 50 or more total discoveries across your Compendium & Wiki archive." },
-      { id: "ms_owl_courier", name: "Trusted Owl Courier", shopName: "Eeylops / Hogsmeade Post", wikiSlug: "Owl_Post", desc: "Complete 3 Owl Post commissions for wizarding patrons." }
+      { id: "ms_owl_courier", name: "Trusted Owl Courier", shopName: "Eeylops / Hogsmeade Post", wikiSlug: "Owl_Post", desc: "Complete 3 Owl Post commissions for wizarding patrons." },
+      { id: "ms_suitcase_bond", name: "Magizoologist's Heart", shopName: "Traveller's Suitcase", wikiSlug: "Newt_Scamander%27s_suitcase", desc: "Reach Trusted Familiar bond with a creature or complete 3 Suitcase field outings." },
+      { id: "ms_street_encounter", name: "Voices on the Cobblestones", shopName: "The Marauder's Map", wikiSlug: "Marauder%27s_Map", desc: "Click a rare sighting on the Marauder's Map and resolve an interactive street encounter." }
     ];
 
     // Snapshot canonical built-in entries before dynamic Wiki sync appends extra items
@@ -4504,6 +5608,7 @@
 
       updateActiveTaskBanner();
       updateBrewCountdownLive();
+      updateSuitcaseCountdownsLive();
     }
 
     // =========================================================================
@@ -4675,7 +5780,8 @@
     }
 
     function closeAllModals() {
-      ["modal-shop", "modal-satchel", "modal-compendium", "modal-letter", "modal-owlpost", "modal-rumour", "modal-chronicle", "modal-reader", "modal-sync", "modal-floo"].forEach((id) =>
+      if (typeof PotionCraftBench !== "undefined") PotionCraftBench.stopLoop();
+      ["modal-shop", "modal-satchel", "modal-suitcase", "modal-encounter", "modal-potion-craft", "modal-compendium", "modal-letter", "modal-owlpost", "modal-rumour", "modal-chronicle", "modal-reader", "modal-sync", "modal-floo"].forEach((id) =>
         document.getElementById(id).classList.add("hidden")
       );
     }
@@ -4898,7 +6004,8 @@
       renderSatchelModal();
     }
 
-    function startStepwiseBrew(recipeId) {
+    function startStepwiseBrew(recipeId, mode = "auto") {
+      const brewMode = mode === "manual" ? "manual" : "auto";
       if (state.currentShopId !== "leaky_cauldron") {
         showToast("Return to The Leaky Cauldron to brew potions at your cauldron!");
         return;
@@ -4931,16 +6038,991 @@
       const now = Date.now();
       state.activeBrew = {
         recipeId: rec.id,
+        mode: brewMode,
         stepIdx: 0,
         stepStartedAtMs: now,
         stepEndsAtMs: now + firstStepMins * 60 * 1000
       };
       playSound("brew");
-      pushLog(`Lit the cauldron fire at The Leaky Cauldron for ${rec.name}. Step 1 takes ${fmtDuration(firstStepMins)} real time.`);
+      if (brewMode === "manual") {
+        pushLog(`Stepped up to the Hand-Craft Cauldron Workbench to brew ${rec.name} (quality judged).`);
+      } else {
+        pushLog(`Started Auto-Brewing ${rec.name} (Standard Quality · Step 1 takes ${fmtDuration(firstStepMins)} real time).`);
+        showToast(`Auto-Brew started for ${rec.name} (Standard Quality).`);
+      }
       saveState();
       renderAll();
       renderShopModal();
+      if (brewMode === "manual") {
+        PotionCraftBench.openForRecipe(rec);
+      }
     }
+
+    // =========================================================================
+    // POTION CRAFT-INSPIRED INTERACTIVE CAULDRON WORKBENCH + SNAPE'S CHALKBOARD
+    // =========================================================================
+    const PotionCraftBench = {
+      session: null,
+      rafId: null,
+      bellowsHeld: false,
+      draggingLadle: false,
+      lastDragAngle: null,
+      ladleAngle: 0.4,
+      swirlSpeed: 0,
+      bubbles: [],
+      sparks: [],
+      cauldronImg: null,
+      wandArcLife: 0,
+      lastSnapeTime: 0,
+      scorchWarned: false,
+
+      inferPrepMethod(name, stepsText) {
+        const n = String(name || "").toLowerCase();
+        const st = String(stepsText || "").toLowerCase();
+        // Check explicit liquid/drop ingredients first
+        if (/(essence|mucus|syrup|venom|blood|dew|tear|juice|sap|water|oil|tincture|extract|milk|wine|honey|infusion|bile|saliva|sweat|pus)/.test(n)) {
+          return "measure";
+        }
+        // Check slice/shave/chop ingredients
+        if (/(bark|root|fig|leaf|leaves|stem|liver|brain|tail|skin|sprig|mushroom|fungus|caterpillar|leech|worm|fluxweed|knotgrass|nettle|valerian|shrivelfig|daisy|gillyweed|ginger|spleen|heart|wing|tongue)/.test(n)) {
+          return "slice";
+        }
+        // Check crush/grind ingredients
+        if (/(bean|stone|horn|quill|seed|berr|eye|shell|petal|moly|bone|fang|scale|powder|bezoar|ash|dust|egg|claw|tooth|teeth|crystal|salt|pearl|scarab|beetle|spider|lacewing|doxy|mistletoe|hellebore|asphodel|wormwood|aconite|monkshood)/.test(n)) {
+          return "crush";
+        }
+        // Fallback to recipe instruction keywords
+        if (st.includes("slice") || st.includes("shave") || st.includes("chop") || st.includes("dice")) return "slice";
+        if (st.includes("drop") || st.includes("pour")) return "measure";
+        return "crush";
+      },
+
+      getPrepLabel(method) {
+        if (method === "slice") return { verb: "Slice", past: "sliced", icon: "🔪", btnId: "pc-btn-slice", toolName: "Silver Knife" };
+        if (method === "measure") return { verb: "Measure", past: "measured", icon: "💧", btnId: "pc-btn-measure", toolName: "Brass Dropper" };
+        return { verb: "Crush", past: "crushed", icon: "⚗", btnId: "pc-btn-grind", toolName: "Stone Mortar" };
+      },
+
+      ensureCauldronImg() {
+        if (!this.cauldronImg) {
+          const img = new Image();
+          const prefix = window.location.protocol.startsWith("http") ? "/maps/" : "maps/";
+          img.src = prefix + "cauldron_woodcut.png?v=1";
+          this.cauldronImg = img;
+        }
+        return this.cauldronImg;
+      },
+
+      getRecipeMeta(rec) {
+        const knownColors = {
+          rec_wiggenweld: "#2e8b57",
+          rec_swelling: "#c98b2b",
+          rec_pepperup: "#c44528",
+          rec_shrinking: "#449e48",
+          rec_wit_sharpening: "#7d4c9e",
+          rec_antidote: "#2d7c73",
+          rec_skele_gro: "#a89d7a",
+          rec_peace: "#9bb3c4",
+          rec_girding: "#6b8e3e",
+          rec_living_death: "#5d3b7a",
+          rec_polyjuice: "#6e7b3f",
+          rec_felix: "#dfa828"
+        };
+        const palette = ["#2e8b57", "#6f4799", "#b5492c", "#2d7c73", "#c98b2b", "#466da1", "#8c3b5c", "#5e8540"];
+        let hash = 0;
+        const key = String(rec.id || rec.name || "");
+        for (let i = 0; i < key.length; i++) hash = ((hash << 5) - hash + key.charCodeAt(i)) | 0;
+        const color = knownColors[rec.id] || palette[Math.abs(hash) % palette.length];
+        const reqCCW = 2 + (Math.abs(hash) % 3); // 2 to 4 counter-clockwise turns
+        const reqCW = 1 + (Math.abs(hash >> 3) % 2); // 1 to 2 clockwise turns
+        return { color, reqCCW, reqCW };
+      },
+
+      playFoley(kind) {
+        try {
+          const ctx = AmbientEngine.ensureCtx();
+          const now = ctx.currentTime;
+          if (kind === "crunch") {
+            const src = ctx.createBufferSource();
+            src.buffer = AmbientEngine.getNoiseBuffer(ctx, "white");
+            const bp = ctx.createBiquadFilter();
+            bp.type = "bandpass";
+            bp.frequency.setValueAtTime(1100 + Math.random() * 550, now);
+            bp.Q.value = 2.0;
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(0.18, now + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            src.connect(bp).connect(g).connect(ctx.destination);
+            src.start(now, Math.random() * 5, 0.1);
+          } else if (kind === "splash") {
+            const osc = ctx.createOscillator();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(180, now);
+            osc.frequency.exponentialRampToValueAtTime(360, now + 0.09);
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(0.16, now + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.13);
+          } else if (kind === "bellows") {
+            const src = ctx.createBufferSource();
+            src.buffer = AmbientEngine.getNoiseBuffer(ctx, "pink");
+            const lp = ctx.createBiquadFilter();
+            lp.type = "lowpass";
+            lp.frequency.setValueAtTime(520, now);
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(0.14, now + 0.06);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            src.connect(lp).connect(g).connect(ctx.destination);
+            src.start(now, Math.random() * 5, 0.24);
+          } else if (kind === "slice") {
+            const src = ctx.createBufferSource();
+            src.buffer = AmbientEngine.getNoiseBuffer(ctx, "white");
+            const hp = ctx.createBiquadFilter();
+            hp.type = "highpass";
+            hp.frequency.setValueAtTime(2400 + Math.random() * 900, now);
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(0.15, now + 0.006);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+            src.connect(hp).connect(g).connect(ctx.destination);
+            src.start(now, Math.random() * 5, 0.07);
+          } else if (kind === "drop") {
+            const osc = ctx.createOscillator();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(520 + Math.random() * 160, now);
+            osc.frequency.exponentialRampToValueAtTime(980, now + 0.055);
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(0.12, now + 0.008);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.08);
+          } else if (kind === "wand") {
+            [587.33, 739.99, 880.0, 1174.66, 1479.98].forEach((freq, i) => {
+              const osc = ctx.createOscillator();
+              osc.type = "triangle";
+              osc.frequency.setValueAtTime(freq, now + i * 0.055);
+              const g = ctx.createGain();
+              g.gain.setValueAtTime(0.001, now + i * 0.055);
+              g.gain.linearRampToValueAtTime(0.085, now + i * 0.055 + 0.015);
+              g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.42);
+              osc.connect(g).connect(ctx.destination);
+              osc.start(now + i * 0.055);
+              osc.stop(now + i * 0.055 + 0.45);
+            });
+          } else if (kind === "masterwork") {
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+              const osc = ctx.createOscillator();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(freq, now + i * 0.07);
+              const g = ctx.createGain();
+              g.gain.setValueAtTime(0.001, now + i * 0.07);
+              g.gain.linearRampToValueAtTime(0.09, now + i * 0.07 + 0.02);
+              g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.45);
+              osc.connect(g).connect(ctx.destination);
+              osc.start(now + i * 0.07);
+              osc.stop(now + i * 0.07 + 0.48);
+            });
+          }
+        } catch (_) {}
+      },
+
+      snapeSpeak(line, force = false) {
+        const now = Date.now();
+        if (!force && now - this.lastSnapeTime < 1400) return;
+        this.lastSnapeTime = now;
+        const qEl = document.getElementById("pc-snape-quote");
+        const box = document.getElementById("pc-snape-box");
+        if (qEl) qEl.textContent = `“${line}”`;
+        if (box) {
+          box.classList.remove("pulse");
+          void box.offsetWidth;
+          box.classList.add("pulse");
+          setTimeout(() => box.classList.remove("pulse"), 900);
+        }
+      },
+
+      openForRecipe(rec) {
+        if (!rec) return;
+        if (!this.session || this.session.recipe.id !== rec.id) {
+          const meta = this.getRecipeMeta(rec);
+          const stepsBlob = (rec.steps || []).map((st) => `${st.title || ""} ${st.instruction || ""}`).join(" ");
+          const reagents = rec.ingredients.map((req, idx) => {
+            const found = findItemAndShop(req.id);
+            const rName = found ? found.item.name : req.id;
+            return {
+              key: `${req.id}_${idx}`,
+              id: req.id,
+              name: rName,
+              qty: req.qty,
+              item: found ? found.item : { id: req.id, name: rName, wikiSlug: rec.wikiSlug },
+              prepMethod: this.inferPrepMethod(rName, stepsBlob),
+              added: false,
+              preppedWell: false
+            };
+          });
+          this.session = {
+            recipe: rec,
+            color: meta.color,
+            reqCCW: meta.reqCCW,
+            reqCW: meta.reqCW,
+            reagents,
+            mortarKey: null,
+            mortarPct: 0,
+            heat: 22,
+            simmerSeconds: 0,
+            scorches: 0,
+            ccwProgress: 0,
+            cwProgress: 0,
+            wrongStirs: 0,
+            wrongPreps: 0,
+            rawDrops: 0,
+            wandWaved: false
+          };
+          this.wandArcLife = 0;
+          this.bubbles = Array.from({ length: 16 }, () => ({
+            x: 132 + Math.random() * 114,
+            y: 74 + Math.random() * 17,
+            r: 1.8 + Math.random() * 3.4,
+            spd: 0.16 + Math.random() * 0.32,
+            phase: Math.random() * Math.PI * 2
+          }));
+          this.sparks = [];
+          this.scorchWarned = false;
+        }
+        this.ensureCauldronImg();
+        closeAllModals();
+        document.getElementById("modal-potion-craft").classList.remove("hidden");
+        this.renderUI();
+        this.snapeSpeak(`There will be no foolish wand-waving or silly incantations at this bench. Read the slate for ${rec.name}—crush your reagents in the mortar, bring the pot to a steady simmer, and stir precisely.`, true);
+        this.startLoop();
+      },
+
+      computeQuality() {
+        const s = this.session;
+        if (!s) return 0;
+        const totalR = Math.max(1, s.reagents.length);
+        const addedR = s.reagents.filter((r) => r.added).length;
+        const preppedR = s.reagents.filter((r) => r.added && r.preppedWell).length;
+        const ingScore = (addedR / totalR) * 20 + (preppedR / totalR) * 25;
+        const heatScore = Math.min(20, (s.simmerSeconds / 4.0) * 20);
+        const ccwFrac = Math.min(1, s.ccwProgress / s.reqCCW);
+        const cwFrac = Math.min(1, s.cwProgress / s.reqCW);
+        const stirScore = ((ccwFrac + cwFrac) / 2) * 20;
+        const wandScore = s.wandWaved ? 15 : 0;
+        const penalty = s.scorches * 7 + s.wrongStirs * 4 + s.wrongPreps * 4;
+        return Math.max(0, Math.min(100, Math.round(ingScore + heatScore + stirScore + wandScore - penalty)));
+      },
+
+      isReadyToBottle() {
+        const s = this.session;
+        if (!s) return false;
+        const allAdded = s.reagents.every((r) => r.added);
+        const heated = s.simmerSeconds >= 2.5;
+        const stirred = s.ccwProgress >= s.reqCCW && s.cwProgress >= s.reqCW;
+        return allAdded && heated && stirred && s.wandWaved;
+      },
+
+      loadIntoMortar(key) {
+        const s = this.session;
+        if (!s) return;
+        const r = s.reagents.find((x) => x.key === key && !x.added);
+        if (!r) return;
+        s.mortarKey = r.key;
+        s.mortarPct = 0;
+        const pm = this.getPrepLabel(r.prepMethod);
+        this.renderUI();
+        this.snapeSpeak(`Prepare the ${r.name} using the ${pm.toolName} (${pm.verb}). Follow the slate—do not improvise.`);
+      },
+
+      performPrep(tool) {
+        const s = this.session;
+        if (!s || !s.mortarKey) return;
+        if (s.mortarPct >= 100) return;
+        const r = s.reagents.find((x) => x.key === s.mortarKey);
+        if (!r) return;
+        const expected = r.prepMethod;
+        const expMeta = this.getPrepLabel(expected);
+        const isCorrect = tool === expected;
+
+        if (tool === "slice") this.playFoley("slice");
+        else if (tool === "measure") this.playFoley("drop");
+        else this.playFoley("crunch");
+
+        if (isCorrect) {
+          s.mortarPct = Math.min(100, s.mortarPct + 25);
+          if (s.mortarPct === 100) {
+            this.snapeSpeak(`Adequately ${expMeta.past}. Add the ${r.name} to the cauldron before it loses its potency.`, true);
+          }
+        } else {
+          s.wrongPreps += 1;
+          s.mortarPct = Math.min(100, s.mortarPct + 15);
+          const scolds = {
+            crush: `Crush, do NOT ${tool}! Even a first-year knows ${r.name} must be crushed in the stone mortar!`,
+            slice: `Why are you trying to ${tool} ${r.name}? Use the silver knife to SLICE clean strips!`,
+            measure: `Are you seriously trying to ${tool} a liquid? Use the dropper to MEASURE ${r.name} precisely!`
+          };
+          this.snapeSpeak(scolds[expected] || `Wrong tool! Use ${expMeta.verb} on ${r.name}.`, true);
+        }
+        this.renderUI();
+      },
+
+      grindMortar() { this.performPrep("crush"); },
+
+      pourFromMortar() {
+        const s = this.session;
+        if (!s || !s.mortarKey) return;
+        const r = s.reagents.find((x) => x.key === s.mortarKey && !x.added);
+        if (!r) return;
+        const expMeta = this.getPrepLabel(r.prepMethod);
+        r.added = true;
+        r.preppedWell = s.mortarPct >= 75;
+        if (!r.preppedWell) s.rawDrops += 1;
+        s.mortarKey = null;
+        s.mortarPct = 0;
+        this.playFoley("splash");
+        for (let i = 0; i < 12; i++) {
+          this.sparks.push({ x: 189 + (Math.random() - 0.5) * 86, y: 82, vy: -1.1 - Math.random() * 1.6, life: 1 });
+        }
+        this.renderUI();
+        if (r.preppedWell) {
+          const allIn = s.reagents.every((x) => x.added);
+          if (allIn) {
+            this.snapeSpeak(`All reagents dissolved. Now pump the bellows into the green Simmer Zone and stir ${s.reqCCW}× counter-clockwise, then ${s.reqCW}× clockwise.`, true);
+          } else {
+            this.snapeSpeak(`...Acceptable preparation on the ${r.name} (${expMeta.past}). Proceed to the next reagent on the slate.`, true);
+          }
+        } else {
+          this.snapeSpeak(`Half-prepared! You scarcely touched the ${r.name}. Do try to show a shred of discipline.`, true);
+        }
+      },
+
+      dropRaw(key) {
+        const s = this.session;
+        if (!s) return;
+        const r = s.reagents.find((x) => x.key === key && !x.added);
+        if (!r) return;
+        r.added = true;
+        r.preppedWell = false;
+        s.rawDrops += 1;
+        if (s.mortarKey === key) { s.mortarKey = null; s.mortarPct = 0; }
+        this.playFoley("splash");
+        this.renderUI();
+        this.snapeSpeak(`Tossing unprepared ${r.name} straight into the pot like a mountain troll making soup? Pathetic.`, true);
+      },
+
+      waveWand() {
+        const s = this.session;
+        if (!s) return;
+        const allAdded = s.reagents.every((r) => r.added);
+        const heated = s.simmerSeconds >= 2.5;
+        const stirred = s.ccwProgress >= s.reqCCW && s.cwProgress >= s.reqCW;
+        if (!allAdded || !heated || !stirred) {
+          this.snapeSpeak(`Put your wand away! Finish adding reagents, simmering, and stirring BEFORE the finishing wand-wave!`, true);
+          return;
+        }
+        if (s.wandWaved) return;
+        s.wandWaved = true;
+        this.wandArcLife = 1.0;
+        this.playFoley("wand");
+        for (let i = 0; i < 24; i++) {
+          this.sparks.push({ x: 189 + (Math.random() - 0.5) * 120, y: 78 + (Math.random() - 0.5) * 16, vy: -1.5 - Math.random() * 2.2, life: 1.1 });
+        }
+        this.renderUI();
+        const q = this.computeQuality();
+        this.snapeSpeak(q >= 85
+          ? `...Silence. A crisp wand-wave, silver vapour, exact viscosity. Bottle it at once before you somehow ruin a Masterwork.`
+          : `A passable wand-wave—at least the ceiling is still intact. Bottle your ${s.recipe.name} now.`, true);
+      },
+
+      addSpringWater() {
+        const s = this.session;
+        if (!s) return;
+        s.heat = Math.max(12, s.heat - 16);
+        this.scorchWarned = false;
+        this.playFoley("splash");
+        this.updateDynamicBars();
+        this.snapeSpeak(`A measured ladle of spring water. Wise—scorched pewter smells foul for a week.`);
+      },
+
+      applyStirStep(dir) {
+        // dir: -1 for CCW, +1 for CW
+        const s = this.session;
+        if (!s) return;
+        const allAdded = s.reagents.every((r) => r.added);
+        if (!allAdded) {
+          const anyAdded = s.reagents.some((r) => r.added);
+          this.snapeSpeak(anyAdded
+            ? `Patience, you blundering fool! Finish adding all the remaining reagents on the slate before stirring!`
+            : `Why are you stirring plain water? Add the reagents listed on the slate first!`);
+          return;
+        }
+        if (dir < 0) {
+          if (s.ccwProgress < s.reqCCW) {
+            s.ccwProgress = Math.min(s.reqCCW, s.ccwProgress + 1);
+            this.swirlSpeed = -0.18;
+            this.playFoley("splash");
+            if (s.ccwProgress >= s.reqCCW) {
+              this.snapeSpeak(`Enough counter-clockwise turns! Now reverse—${s.reqCW}× clockwise to bind the vapour.`, true);
+            } else {
+              this.snapeSpeak(`Steady counter-clockwise strokes... keep your wrist level.`);
+            }
+          } else {
+            s.wrongStirs += 1;
+            this.snapeSpeak(`Stop! The slate clearly states ${s.reqCCW}× counter-clockwise—now stir CLOCKWISE, you dunderhead!`, true);
+          }
+        } else {
+          if (s.ccwProgress < s.reqCCW) {
+            s.wrongStirs += 1;
+            this.snapeSpeak(`Counter-clockwise FIRST! Are you actively trying to ruin this cauldron?`, true);
+          } else if (s.cwProgress < s.reqCW) {
+            s.cwProgress = Math.min(s.reqCW, s.cwProgress + 1);
+            this.swirlSpeed = 0.18;
+            this.playFoley("splash");
+            if (s.cwProgress >= s.reqCW && s.simmerSeconds >= 2.5) {
+              this.snapeSpeak(`Stirring complete. Now raise your wand—one precise Wave Wand over the cauldron to bind the magic!`, true);
+            } else {
+              this.snapeSpeak(`Good. Bring the hearth into the Simmer Zone if you haven't already.`);
+            }
+          }
+        }
+        this.renderUI();
+      },
+
+      bottleFinishedPotion() {
+        const s = this.session;
+        if (!s || !this.isReadyToBottle()) return;
+        const rec = s.recipe;
+        const quality = this.computeQuality();
+        const isMasterwork = quality >= 85;
+        const isFine = !isMasterwork && quality >= 60;
+        const tierLabel = isMasterwork ? "Masterwork" : (isFine ? "Fine" : "Standard");
+        const mods = getBrewModifiers();
+        const tierMult = isMasterwork ? 1.5 : (isFine ? 1.15 : 1.0);
+        const sellValue = Math.round(rec.baseSellKnuts * mods.valueMultiplier * tierMult);
+        const brewedId = `brewed_${rec.id}`;
+
+        if (!state.inventory[brewedId]) {
+          state.inventory[brewedId] = {
+            qty: 0,
+            item: {
+              id: brewedId,
+              name: isMasterwork ? `${rec.name} ✦` : rec.name,
+              type: "brewed_potion",
+              legalApothecaryBuy: rec.legalApothecaryBuy,
+              priceKnuts: sellValue,
+              healthRestore: typeof rec.healthRestore === "number"
+                ? rec.healthRestore + (isMasterwork ? 1 : 0)
+                : (rec.id === "rec_felix" ? 6 : (rec.id === "rec_skele_gro" ? 5 : 3)),
+              wikiSlug: rec.wikiSlug,
+              desc: isMasterwork
+                ? `${rec.desc} [Masterwork ${quality}% — 1.5× apothecary value]`
+                : (isFine ? `${rec.desc} [Fine Quality ${quality}% — 1.15× value]` : `${rec.desc} [Standard Quality ${quality}%]`)
+            }
+          };
+        } else {
+          state.inventory[brewedId].item.priceKnuts = Math.max(state.inventory[brewedId].item.priceKnuts, sellValue);
+          if (isMasterwork && !state.inventory[brewedId].item.name.includes("✦")) {
+            state.inventory[brewedId].item.name = `${rec.name} ✦`;
+          }
+        }
+        state.inventory[brewedId].qty += 1;
+        state.activeBrew = null;
+        this.session = null;
+        recordCompendium("potions", rec.id);
+        recordCompendium("milestones", "ms_first_brew");
+        this.playFoley(isMasterwork ? "masterwork" : "splash");
+        pushLog(`Hand-Crafted & bottled ${tierLabel} ${rec.name} (${quality}%, est. value ${fmtKnuts(sellValue)}).`);
+        showToast(isMasterwork
+          ? `✦ Bottled Masterwork ${rec.name} (${quality}%)! Snape is grudgingly impressed.`
+          : `Bottled ${tierLabel} ${rec.name} (${quality}% Craft Quality)!`);
+        saveState();
+        this.stopLoop();
+        document.getElementById("modal-potion-craft").classList.add("hidden");
+        renderAll();
+        if (!document.getElementById("modal-shop").classList.contains("hidden")) renderShopModal();
+      },
+
+      renderUI() {
+        const s = this.session;
+        if (!s) return;
+        const rec = s.recipe;
+        const quality = this.computeQuality();
+        const ready = this.isReadyToBottle();
+
+        document.getElementById("pc-recipe-title").textContent = rec.name;
+        const qBadge = document.getElementById("pc-quality-badge");
+        if (qBadge) {
+          qBadge.textContent = quality >= 85 ? `✦ Masterwork Quality: ${quality}%` : `Craft Quality: ${quality}%`;
+          qBadge.className = quality >= 85
+            ? "text-[12.5px] font-bold px-2.5 py-0.5 rounded-sm border border-[#c9952c] bg-[#f7e7b4] text-[#6d4508]"
+            : "text-[12.5px] font-bold px-2.5 py-0.5 rounded-sm border border-[#9c7444] bg-[#efe2c4] text-[#5c3e1e]";
+        }
+        const bottleBtn = document.getElementById("pc-btn-bottle");
+        if (bottleBtn) bottleBtn.disabled = !ready;
+
+        // Chalkboard
+        document.getElementById("pc-chalk-name").textContent = rec.name;
+        document.getElementById("pc-chalk-ingredients").innerHTML = s.reagents.map((r) => {
+          const pm = this.getPrepLabel(r.prepMethod);
+          return `<li class="${r.added ? "chalk-done" : "chalk-text"} truncate">${r.added ? "✓" : pm.icon} ${r.qty}× ${r.name}</li>`;
+        }).join("");
+        const stepsList = (rec.steps || []).map((st) => `<li>${st.instruction || st.title}</li>`);
+        stepsList.push(`<li class="text-[#d9c98e]">Snape's Note: Match each reagent's prep (Crush / Slice / Measure), simmer at 55–80%, stir ${s.reqCCW}× CCW &amp; ${s.reqCW}× CW, then finish with one Wand Wave.</li>`);
+        document.getElementById("pc-chalk-steps").innerHTML = stepsList.join("");
+
+        const allAdded = s.reagents.every((r) => r.added);
+        const heated = s.simmerSeconds >= 2.5;
+        const stirred = s.ccwProgress >= s.reqCCW && s.cwProgress >= s.reqCW;
+        document.getElementById("pc-chalk-checklist").innerHTML = `
+          <div>${allAdded ? "✓" : "○"} Reagents (${s.reagents.filter((r) => r.added).length}/${s.reagents.length})</div>
+          <div>${heated ? "✓" : "○"} Simmer (${Math.min(100, Math.round((s.simmerSeconds / 2.5) * 100))}%)</div>
+          <div>${stirred ? "✓" : "○"} Stir (${Math.floor(s.ccwProgress)}/${s.reqCCW} CCW · ${Math.floor(s.cwProgress)}/${s.reqCW} CW)</div>
+          <div>${s.wandWaved ? "✓" : "○"} Wand Wave</div>
+        `;
+
+        // Stir status
+        const stirEl = document.getElementById("pc-stir-status");
+        if (stirEl) {
+          stirEl.textContent = stirred
+            ? "✦ Stirring Complete!"
+            : `CCW: ${Math.floor(s.ccwProgress)}/${s.reqCCW} · CW: ${Math.floor(s.cwProgress)}/${s.reqCW}`;
+        }
+
+        // Ingredients Tray
+        document.getElementById("pc-ingredients-tray").innerHTML = s.reagents.map((r) => {
+          const pm = this.getPrepLabel(r.prepMethod);
+          if (r.added) {
+            return `<div class="flex items-center justify-between px-3 py-1.5 rounded-sm bg-[#e4f0e4]/70 border border-[#2c5f44]/35 text-[14.5px] text-[#224d36]">
+              <span class="font-bold">✓ ${r.name}</span><span class="text-[12.5px] italic">${r.preppedWell ? `${pm.past}` : "added raw"}</span>
+            </div>`;
+          }
+          const inBench = s.mortarKey === r.key;
+          return `<div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-sm bg-[#f4e7cb]/85 border ${inBench ? "border-[#78291f] ring-1 ring-[#78291f]/40" : "border-[#b58f5d]/55"} text-[14.5px]">
+            <span class="font-bold text-[#3f2814] truncate">${r.qty}× ${r.name}</span>
+            <div class="flex gap-1.5 shrink-0">
+              <button data-pc-mortar="${r.key}" class="btn-parch py-0.5 px-2.5 text-[12px]">${inBench ? "On Bench" : `${pm.icon} ${pm.verb}`}</button>
+              <button data-pc-raw="${r.key}" class="btn-parch py-0.5 px-2 text-[12px] opacity-85" title="Drop unprepared (Snape disapproves)">Raw</button>
+            </div>
+          </div>`;
+        }).join("");
+
+        // Prep Bench UI (Mortar / Silver Knife / Brass Dropper)
+        const curMortar = s.mortarKey ? s.reagents.find((r) => r.key === s.mortarKey) : null;
+        const curMeta = curMortar ? this.getPrepLabel(curMortar.prepMethod) : null;
+        document.getElementById("pc-mortar-item").textContent = curMortar ? curMortar.name : "Pick a reagent above";
+        document.getElementById("pc-prep-hint").textContent = curMeta ? `Method: ${curMeta.icon} ${curMeta.verb}` : "";
+        document.getElementById("pc-mortar-pct").textContent = curMortar ? `${s.mortarPct}% Ready` : "Empty";
+        document.getElementById("pc-mortar-fill").style.width = `${curMortar ? s.mortarPct : 0}%`;
+        const canTool = !!curMortar && s.mortarPct < 100;
+        document.getElementById("pc-btn-grind").disabled = !canTool;
+        document.getElementById("pc-btn-slice").disabled = !canTool;
+        document.getElementById("pc-btn-measure").disabled = !canTool;
+        document.getElementById("pc-btn-pour").disabled = !curMortar;
+        document.getElementById("pc-btn-wand").disabled = !(allAdded && heated && stirred && !s.wandWaved);
+
+        // === CLEAR 5-STEP PROGRESS & SINGLE-FOCUS ACTION SPOTLIGHT ===
+        const phase = !allAdded ? 1 : (!heated ? 2 : (!stirred ? 3 : (!s.wandWaved ? 4 : 5)));
+        for (let i = 1; i <= 5; i++) {
+          const pill = document.getElementById(`pc-step-${i}`);
+          if (!pill) continue;
+          pill.classList.remove("active", "done");
+          if (i < phase) pill.classList.add("done");
+          else if (i === phase) pill.classList.add("active");
+        }
+
+        // Clear all previous spotlights
+        document.querySelectorAll("#modal-potion-craft .pc-next-cue").forEach((el) => el.classList.remove("pc-next-cue"));
+        const trayCard = document.getElementById("pc-tray-card");
+        const mortarCard = document.getElementById("pc-mortar-card");
+        const controlsCard = document.getElementById("pc-controls-card");
+        if (trayCard) trayCard.classList.toggle("pc-panel-dim", phase > 1);
+        if (mortarCard) mortarCard.classList.toggle("pc-panel-dim", phase > 1);
+        if (controlsCard) controlsCard.classList.toggle("pc-panel-dim", phase === 1 || phase === 5);
+
+        const nowEl = document.getElementById("pc-now-instruction");
+        if (phase === 1) {
+          if (!curMortar) {
+            const nextR = s.reagents.find((r) => !r.added);
+            const nm = nextR ? this.getPrepLabel(nextR.prepMethod) : null;
+            if (nowEl) nowEl.textContent = `▶ STEP 1: Click "${nm ? nm.icon + " " + nm.verb : "Prep"}" on ${nextR ? nextR.name : "next reagent"}.`;
+            const mBtn = nextR ? document.querySelector(`[data-pc-mortar="${nextR.key}"]`) : null;
+            if (mBtn) mBtn.classList.add("pc-next-cue");
+          } else if (s.mortarPct < 100) {
+            if (nowEl) nowEl.textContent = `▶ STEP 1: Click "${curMeta.icon} ${curMeta.verb}" until ${curMortar.name} reaches 100% (${s.mortarPct}%).`;
+            const tBtn = document.getElementById(curMeta.btnId);
+            if (tBtn) tBtn.classList.add("pc-next-cue");
+          } else {
+            if (nowEl) nowEl.textContent = `▶ STEP 1: Click "Add to Pot →" to dissolve ${curMortar.name} into the cauldron!`;
+            document.getElementById("pc-btn-pour").classList.add("pc-next-cue");
+          }
+        } else if (phase === 2) {
+          const pctHeat = Math.min(100, Math.round((s.simmerSeconds / 2.5) * 100));
+          if (s.heat >= 86) {
+            if (nowEl) nowEl.textContent = `▶ STEP 2: Too hot! Click "💧 Cool" immediately!`;
+            document.getElementById("pc-btn-water").classList.add("pc-next-cue");
+          } else {
+            if (nowEl) nowEl.textContent = `▶ STEP 2: Hold "🔥 Bellows" to keep heat in the green Simmer Zone (${pctHeat}%).`;
+            document.getElementById("pc-btn-bellows").classList.add("pc-next-cue");
+          }
+        } else if (phase === 3) {
+          if (s.ccwProgress < s.reqCCW) {
+            const rem = s.reqCCW - Math.floor(s.ccwProgress);
+            if (nowEl) nowEl.textContent = `▶ STEP 3: Stir Counter-Clockwise ${rem}× (drag ↺ in cauldron or click "↺ CCW").`;
+            document.getElementById("pc-btn-stir-ccw").classList.add("pc-next-cue");
+          } else {
+            const rem = s.reqCW - Math.floor(s.cwProgress);
+            if (nowEl) nowEl.textContent = `▶ STEP 3: Now stir Clockwise ${rem}× (drag ↻ in cauldron or click "↻ CW").`;
+            document.getElementById("pc-btn-stir-cw").classList.add("pc-next-cue");
+          }
+        } else if (phase === 4) {
+          if (nowEl) nowEl.textContent = `▶ STEP 4: Click "✨ Wand" over the cauldron to bind the magic!`;
+          document.getElementById("pc-btn-wand").classList.add("pc-next-cue");
+        } else {
+          if (nowEl) nowEl.textContent = `▶ STEP 5: Brew sealed! Click "Bottle Potion ✓" at the top-right.`;
+          document.getElementById("pc-btn-bottle").classList.add("pc-next-cue");
+        }
+        this.updateDynamicBars();
+      },
+
+      updateDynamicBars() {
+        const s = this.session;
+        if (!s) return;
+        const h = Math.round(s.heat);
+        const needle = document.getElementById("pc-heat-needle");
+        const lbl = document.getElementById("pc-heat-label");
+        if (needle) needle.style.left = `${Math.max(2, Math.min(98, h))}%`;
+        if (lbl) {
+          if (h >= 86) { lbl.textContent = `SCORCHING (${h}%)!`; lbl.className = "text-[#8a251a] font-bold"; }
+          else if (h >= 55) { lbl.textContent = `Optimal Simmer (${h}%) ✓`; lbl.className = "text-[#265f3a] font-bold"; }
+          else if (h >= 35) { lbl.textContent = `Warming (${h}%)`; lbl.className = "text-[#7c5618] font-bold"; }
+          else { lbl.textContent = `Cool (${h}%)`; lbl.className = "text-[#4b5d6b] font-bold"; }
+        }
+        const allAdded = s.reagents.every((r) => r.added);
+        const heated = s.simmerSeconds >= 2.5;
+        if (allAdded && !heated) {
+          const nowEl = document.getElementById("pc-now-instruction");
+          const bellowsBtn = document.getElementById("pc-btn-bellows");
+          const waterBtn = document.getElementById("pc-btn-water");
+          const pctHeat = Math.min(100, Math.round((s.simmerSeconds / 2.5) * 100));
+          if (h >= 86) {
+            if (nowEl) nowEl.textContent = `▶ STEP 2: Too hot! Click "💧 Cool Water" immediately!`;
+            if (bellowsBtn) bellowsBtn.classList.remove("pc-next-cue");
+            if (waterBtn) waterBtn.classList.add("pc-next-cue");
+          } else {
+            if (nowEl) nowEl.textContent = `▶ STEP 2: Hold "🔥 Pump Bellows" to keep heat in the green Simmer Zone (${pctHeat}%).`;
+            if (waterBtn) waterBtn.classList.remove("pc-next-cue");
+            if (bellowsBtn) bellowsBtn.classList.add("pc-next-cue");
+          }
+        }
+      },
+
+      drawCauldronScene(dt) {
+        const canvas = document.getElementById("pc-canvas");
+        const s = this.session;
+        if (!canvas || !s) return;
+        const ctx = canvas.getContext("2d");
+        const W = canvas.width, H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+
+        // 1. Update physics (heat, simmer progress, ladle inertia)
+        if (this.bellowsHeld) {
+          s.heat = Math.min(100, s.heat + dt * 34);
+        } else {
+          s.heat = Math.max(18, s.heat - dt * 3.8);
+        }
+        if (s.heat >= 55 && s.heat <= 82) {
+          const prevDone = s.simmerSeconds >= 2.5;
+          s.simmerSeconds = Math.min(4.5, s.simmerSeconds + dt);
+          if (!prevDone && s.simmerSeconds >= 2.5) {
+            this.renderUI();
+            if (this.isReadyToBottle()) {
+              this.snapeSpeak(`Heat and stirring are balanced. Bottle your ${s.recipe.name} now.`, true);
+            } else {
+              this.snapeSpeak(`A proper pearl-white simmer at last. Now complete the stirring on the slate.`);
+            }
+          }
+        } else if (s.heat >= 88) {
+          if (!this.scorchWarned) {
+            this.scorchWarned = true;
+            s.scorches += 1;
+            this.snapeSpeak(`Back away from the bellows before you char the bottom out of that cauldron! Add spring water at once!`, true);
+            this.renderUI();
+          }
+        } else if (s.heat < 80) {
+          this.scorchWarned = false;
+        }
+        this.updateDynamicBars();
+        this.ladleAngle += this.swirlSpeed;
+        this.swirlSpeed *= 0.92;
+
+        // Exact geometry aligned to 4:3 woodcut cauldron artwork (380x285)
+        const mouthX = 189.5, mouthY = 82.5, mouthRx = 72, mouthRy = 11.5;
+        const flameIntensity = Math.max(0, (s.heat - 18) / 82);
+        const t = performance.now() * 0.008;
+        const addedRatio = s.reagents.filter((r) => r.added).length / Math.max(1, s.reagents.length);
+        const liqColor = addedRatio > 0 ? s.color : "#7ba8ab";
+
+        // 2. Warm Ambient Hearth Glow behind the firewood grate
+        if (flameIntensity > 0.04) {
+          const glow = ctx.createRadialGradient(190, 214, 8, 190, 206, 62 + flameIntensity * 34);
+          glow.addColorStop(0, s.heat >= 86 ? `rgba(220, 56, 20, ${(0.42 + flameIntensity * 0.25).toFixed(2)})` : `rgba(235, 136, 36, ${(0.34 + flameIntensity * 0.26).toFixed(2)})`);
+          glow.addColorStop(1, "rgba(235, 136, 36, 0)");
+          ctx.fillStyle = glow;
+          ctx.fillRect(90, 140, 200, 120);
+        }
+
+        // 3. Soft Alchemical Glow Aura Rising from the Cauldron Mouth
+        if (addedRatio > 0) {
+          const aura = ctx.createRadialGradient(mouthX, mouthY - 4, 10, mouthX, mouthY - 12, 82);
+          aura.addColorStop(0, liqColor);
+          aura.addColorStop(1, "rgba(255, 245, 220, 0)");
+          ctx.save();
+          ctx.globalAlpha = 0.16 + addedRatio * 0.16;
+          ctx.fillStyle = aura;
+          ctx.fillRect(95, 10, 190, 95);
+          ctx.restore();
+        }
+
+        // 4. Bubbling Alchemical Liquid inside the Exact Woodcut Cauldron Mouth
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(mouthX, mouthY, mouthRx, mouthRy, 0, 0, Math.PI * 2);
+        ctx.clip();
+
+        const liqGrad = ctx.createRadialGradient(mouthX, mouthY - 2, 6, mouthX, mouthY, mouthRx);
+        liqGrad.addColorStop(0, "#fdf8e4");
+        liqGrad.addColorStop(0.28, liqColor);
+        liqGrad.addColorStop(1, "#2a2018");
+        ctx.fillStyle = liqGrad;
+        ctx.globalAlpha = addedRatio > 0 ? (0.72 + addedRatio * 0.24) : 0.65;
+        ctx.fillRect(mouthX - mouthRx - 2, mouthY - mouthRy - 2, mouthRx * 2 + 4, mouthRy * 2 + 4);
+
+        // Swirling liquid vortex arcs driven by ladleAngle
+        ctx.globalAlpha = 0.42;
+        ctx.strokeStyle = "#fff6de";
+        ctx.lineWidth = 1.3;
+        for (let ring = 0; ring < 2; ring++) {
+          ctx.beginPath();
+          ctx.ellipse(mouthX, mouthY, 22 + ring * 24, 3.6 + ring * 3.8, 0, this.ladleAngle + ring, this.ladleAngle + ring + Math.PI * 1.15);
+          ctx.stroke();
+        }
+
+        // Animated rising bubbles inside the liquid mouth
+        const tNow = performance.now() * 0.004;
+        ctx.globalAlpha = 0.72;
+        for (const b of this.bubbles) {
+          b.y -= b.spd * (0.28 + flameIntensity * 1.1);
+          if (b.y < mouthY - mouthRy + 1) {
+            b.y = mouthY + mouthRy - 1;
+            b.x = mouthX - mouthRx * 0.76 + Math.random() * (mouthRx * 1.52);
+          }
+          const bx = b.x + Math.sin(tNow + b.phase) * 2.5;
+          ctx.beginPath();
+          ctx.arc(bx, b.y, b.r * (0.65 + flameIntensity * 0.42), 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(255, 250, 232, 0.85)";
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // 5. Hand-Inked Potion Craft Woodcut Cauldron & Stone Hearth Engraving Layer
+        const img = this.ensureCauldronImg();
+        if (img && img.complete && img.naturalWidth > 0) {
+          ctx.drawImage(img, 0, 0, W, H);
+        }
+
+        // 6. Flickering Hearth Flames Dancing Between the Firewood Logs & Cauldron Belly
+        if (flameIntensity > 0.05) {
+          ctx.save();
+          for (let i = -2; i <= 2; i++) {
+            const fx = 190 + i * 16 + Math.sin(t + i * 1.3) * 2.5;
+            const baseY = 220 + Math.abs(i) * 2;
+            const fh = (14 + flameIntensity * 30) * (1 - Math.abs(i) * 0.14);
+            ctx.beginPath();
+            ctx.moveTo(fx - 9, baseY);
+            ctx.quadraticCurveTo(fx - 4, baseY - fh * 0.6, fx + Math.sin(t * 1.5 + i) * 3.5, baseY - fh);
+            ctx.quadraticCurveTo(fx + 5, baseY - fh * 0.6, fx + 9, baseY);
+            ctx.closePath();
+            ctx.fillStyle = s.heat >= 86 ? "rgba(214, 46, 20, 0.80)" : "rgba(232, 124, 30, 0.78)";
+            ctx.fill();
+            // Bright inner flame core
+            ctx.beginPath();
+            ctx.moveTo(fx - 4.5, baseY - 1);
+            ctx.quadraticCurveTo(fx, baseY - fh * 0.68, fx + 4.5, baseY - 1);
+            ctx.closePath();
+            ctx.fillStyle = "rgba(255, 232, 146, 0.82)";
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // 7. Hand-Inked Antique Wooden Stirring Ladle Dipping into the Cauldron Mouth
+        const lx = mouthX + Math.cos(this.ladleAngle) * 44;
+        const ly = mouthY + Math.sin(this.ladleAngle) * 5.2;
+        const tipX = lx + 34;
+        const tipY = ly - 62;
+        ctx.save();
+        // Slight liquid ripple ring where ladle enters liquid
+        ctx.strokeStyle = "rgba(255, 248, 224, 0.68)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.ellipse(lx, ly, 8, 2.5, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        // Woodcut shaded wooden handle (tapered medieval alchemist spoon)
+        ctx.strokeStyle = "#2b190b";
+        ctx.lineWidth = 8.5;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(lx, ly);
+        ctx.lineTo(tipX, tipY);
+        ctx.stroke();
+        ctx.strokeStyle = "#8d5d30";
+        ctx.lineWidth = 5.5;
+        ctx.beginPath();
+        ctx.moveTo(lx, ly);
+        ctx.lineTo(tipX, tipY);
+        ctx.stroke();
+        ctx.strokeStyle = "#caa06c";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(lx - 1, ly - 1);
+        ctx.lineTo(tipX - 1, tipY - 1);
+        ctx.stroke();
+        ctx.restore();
+
+        // 8. Rising Sparkles & Delicate Curling Steam Wisps above the Cauldron
+        for (let i = this.sparks.length - 1; i >= 0; i--) {
+          const sp = this.sparks[i];
+          sp.y += sp.vy;
+          sp.life -= dt * 1.35;
+          if (sp.life <= 0) { this.sparks.splice(i, 1); continue; }
+          ctx.fillStyle = `rgba(255, 242, 190, ${sp.life.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (flameIntensity > 0.30) {
+          const st = performance.now() * 0.0022;
+          ctx.strokeStyle = `rgba(116, 86, 54, ${(0.18 + flameIntensity * 0.24).toFixed(2)})`;
+          ctx.lineWidth = 1.7;
+          for (let k = -1; k <= 1; k++) {
+            const sx = mouthX + k * 30;
+            ctx.beginPath();
+            ctx.moveTo(sx, mouthY - 8);
+            ctx.bezierCurveTo(sx - 10 * Math.sin(st + k), mouthY - 28, sx + 12 * Math.cos(st + k), mouthY - 50, sx + 5 * Math.sin(st + k), mouthY - 72);
+            ctx.stroke();
+          }
+        }
+        // 9. Golden-Emerald Wand-Wave Arc over the Cauldron
+        if (this.wandArcLife > 0) {
+          this.wandArcLife = Math.max(0, this.wandArcLife - dt * 0.9);
+          ctx.save();
+          ctx.strokeStyle = `rgba(232, 188, 66, ${(this.wandArcLife * 0.95).toFixed(2)})`;
+          ctx.shadowColor = "#f5d76e";
+          ctx.shadowBlur = 12;
+          ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          ctx.moveTo(85, 62);
+          ctx.quadraticCurveTo(190, 14, 295, 58);
+          ctx.stroke();
+          ctx.restore();
+        }
+      },
+
+      startLoop() {
+        this.stopLoop();
+        let prev = performance.now();
+        const tick = (now) => {
+          const dt = Math.min(0.05, (now - prev) / 1000);
+          prev = now;
+          this.drawCauldronScene(dt);
+          this.rafId = requestAnimationFrame(tick);
+        };
+        this.rafId = requestAnimationFrame(tick);
+      },
+
+      stopLoop() {
+        this.bellowsHeld = false;
+        this.draggingLadle = false;
+        if (this.rafId) { cancelAnimationFrame(this.rafId); this.rafId = null; }
+      },
+
+      bindEventsOnce() {
+        if (this._bound) return;
+        this._bound = true;
+        const canvas = document.getElementById("pc-canvas");
+        let accumAngle = 0;
+
+        const getAngle = (ev) => {
+          const rect = canvas.getBoundingClientRect();
+          const cx = rect.left + rect.width * 0.5;
+          const cy = rect.top + rect.height * (82.5 / 285);
+          return Math.atan2(ev.clientY - cy, ev.clientX - cx);
+        };
+        canvas.addEventListener("pointerdown", (ev) => {
+          this.draggingLadle = true;
+          this.lastDragAngle = getAngle(ev);
+          accumAngle = 0;
+          canvas.setPointerCapture(ev.pointerId);
+        });
+        canvas.addEventListener("pointermove", (ev) => {
+          if (!this.draggingLadle || !this.session) return;
+          const a = getAngle(ev);
+          let delta = a - this.lastDragAngle;
+          if (delta > Math.PI) delta -= Math.PI * 2;
+          if (delta < -Math.PI) delta += Math.PI * 2;
+          this.lastDragAngle = a;
+          this.ladleAngle = a;
+          this.swirlSpeed = delta * 0.45;
+          accumAngle += delta;
+          if (accumAngle <= -Math.PI * 1.65) {
+            accumAngle = 0;
+            this.applyStirStep(-1); // 1 full CCW turn
+          } else if (accumAngle >= Math.PI * 1.65) {
+            accumAngle = 0;
+            this.applyStirStep(1); // 1 full CW turn
+          }
+        });
+        const endDrag = () => { this.draggingLadle = false; };
+        canvas.addEventListener("pointerup", endDrag);
+        canvas.addEventListener("pointercancel", endDrag);
+
+        const bellowsBtn = document.getElementById("pc-btn-bellows");
+        bellowsBtn.addEventListener("pointerdown", () => { this.bellowsHeld = true; this.playFoley("bellows"); });
+        window.addEventListener("pointerup", () => { this.bellowsHeld = false; });
+        bellowsBtn.addEventListener("click", () => {
+          if (this.session) {
+            this.session.heat = Math.min(100, this.session.heat + 8);
+            this.playFoley("bellows");
+            this.updateDynamicBars();
+          }
+        });
+
+        document.getElementById("pc-btn-water").addEventListener("click", () => this.addSpringWater());
+        document.getElementById("pc-btn-wand").addEventListener("click", () => this.waveWand());
+        document.getElementById("pc-btn-stir-ccw").addEventListener("click", () => this.applyStirStep(-1));
+        document.getElementById("pc-btn-stir-cw").addEventListener("click", () => this.applyStirStep(1));
+        document.getElementById("pc-btn-grind").addEventListener("click", () => this.performPrep("crush"));
+        document.getElementById("pc-btn-slice").addEventListener("click", () => this.performPrep("slice"));
+        document.getElementById("pc-btn-measure").addEventListener("click", () => this.performPrep("measure"));
+        document.getElementById("pc-btn-pour").addEventListener("click", () => this.pourFromMortar());
+        document.getElementById("pc-btn-bottle").addEventListener("click", () => this.bottleFinishedPotion());
+        document.getElementById("pc-btn-cancel").addEventListener("click", () => {
+          this.session = null;
+          this.stopLoop();
+          document.getElementById("modal-potion-craft").classList.add("hidden");
+          cancelActiveBrew();
+        });
+      }
+    };
+    PotionCraftBench.bindEventsOnce();
 
     function advanceBrewStep() {
       if (state.currentShopId !== "leaky_cauldron") {
@@ -4977,7 +7059,7 @@
               id: brewedId, name: rec.name, type: "brewed_potion",
               legalApothecaryBuy: rec.legalApothecaryBuy, priceKnuts: sellValue,
               healthRestore: typeof rec.healthRestore === "number" ? rec.healthRestore : (rec.id === "rec_felix" ? 6 : (rec.id === "rec_skele_gro" ? 5 : (rec.id === "rec_wiggenweld" || rec.id === "rec_pepperup" || rec.id === "rec_antidote" ? 3 : 2))),
-              wikiSlug: rec.wikiSlug, desc: rec.desc
+              wikiSlug: rec.wikiSlug, desc: `${rec.desc} [Auto-Brewed · Standard Quality]`
             }
           };
         } else {
@@ -4987,8 +7069,8 @@
         state.activeBrew = null;
         recordCompendium("potions", rec.id);
         recordCompendium("milestones", "ms_first_brew");
-        pushLog(`Finished brewing ${rec.name} (est. value ${fmtKnuts(sellValue)}).`);
-        showToast(`Bottled ${rec.name}!`);
+        pushLog(`Auto-Brewed & bottled Standard ${rec.name} (est. value ${fmtKnuts(sellValue)}).`);
+        showToast(`Bottled Standard ${rec.name}!`);
       }
       saveState();
       renderAll();
@@ -5161,6 +7243,9 @@
       document.getElementById("hud-gear").textContent = state.gear.cauldron.name;
       const bagTotal = Object.values(state.inventory).reduce((sum, e) => sum + e.qty, 0);
       document.getElementById("hud-bag-count").textContent = bagTotal;
+      const creatureCountEl = document.getElementById("hud-creature-count");
+      if (creatureCountEl) creatureCountEl.textContent = getOwnedCreatures().length;
+      updateSuitcaseCountdownsLive();
       const compStats = getCompendiumStats();
       const compPctEl = document.getElementById("hud-compendium-pct");
       if (compPctEl) compPctEl.textContent = `${compStats.pct}%`;
@@ -5728,36 +7813,56 @@
       if (state.activeBrew) {
         const rec = RECIPES.find((r) => r.id === state.activeBrew.recipeId);
         if (rec) {
-          const idx = state.activeBrew.stepIdx;
-          const step = rec.steps[idx];
-          const isLast = idx === rec.steps.length - 1;
-          const rem = Math.max(0, state.activeBrew.stepEndsAtMs - Date.now());
-          const ready = rem <= 0;
-          const total = Math.max(1000, state.activeBrew.stepEndsAtMs - state.activeBrew.stepStartedAtMs);
-          const pct = Math.min(100, Math.max(0, ((Date.now() - state.activeBrew.stepStartedAtMs) / total) * 100));
-          const readyLabel = isLast ? "Bottle & Finish Potion ✓" : `Proceed to Step ${idx + 2} →`;
-          activeHtml = `
-            <div class="parch-card p-4 border-2 border-[#7f352c] mb-3">
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#b89262]">
-                <div>
-                  <div class="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#7f352c]">Active Cauldron · Step ${idx + 1} of ${rec.steps.length}</div>
-                  <h3 class="text-[19px] font-bold">${rec.name} — ${step.title}</h3>
+          const isManual = state.activeBrew.mode === "manual";
+          if (isManual) {
+            activeHtml = `
+              <div class="parch-card p-4 border-2 border-[#7f352c] mb-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#b89262]">
+                  <div>
+                    <div class="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#7f352c]">Active Cauldron · Hand-Craft Mode (Quality Judged)</div>
+                    <h3 class="text-[19px] font-bold">${rec.name}</h3>
+                  </div>
+                  <span class="text-[12.5px] font-bold px-2.5 py-0.5 rounded-sm border border-[#9c7444] bg-[#efe2c4] text-[#5c3e1e]">Awaiting Your Hands</span>
                 </div>
-                <div class="text-right">
-                  <div class="text-[12.5px] font-semibold text-[#72573c]">Real Remaining</div>
-                  <div id="brew-live-countdown" class="text-[19px] font-bold text-[#7f352c] tabular-nums">${ready ? "READY" : fmtCountdownMs(rem)}</div>
+                <p class="text-[15px] italic leading-relaxed text-[#5c432b] mt-2">Your cauldron awaits at the interactive Potion Craft Workbench under Professor Snape's watchful gaze.</p>
+                <div class="flex flex-wrap items-center justify-between gap-3 mt-3 pt-2.5 border-t border-[#b89262]/60">
+                  <button id="btn-cancel-brew" class="btn-parch text-[13px] text-[#7f352c]">Empty Cauldron</button>
+                  <button id="btn-open-potion-craft" class="btn-floo text-[14px]">Resume Hand-Craft Workbench ⚗</button>
                 </div>
               </div>
-              <div class="task-mini-track"><div id="brew-step-fill" class="task-mini-fill" style="width:${pct.toFixed(1)}%"></div></div>
-              <p class="text-[15px] italic leading-relaxed text-[#5c432b] mt-1.5">${step.instruction}</p>
-              <div class="flex flex-wrap items-center justify-between gap-3 mt-3 pt-2.5 border-t border-[#b89262]/60">
-                <button id="btn-cancel-brew" class="btn-parch text-[13px] text-[#7f352c]">Empty Cauldron</button>
-                <button id="btn-next-brew-step" data-ready-label="${readyLabel}" class="btn-floo text-[14px]" ${ready ? "" : "disabled"}>
-                  ${ready ? readyLabel : "Simmering in Real Time..."}
-                </button>
+            `;
+          } else {
+            const idx = state.activeBrew.stepIdx;
+            const step = rec.steps[idx];
+            const isLast = idx === rec.steps.length - 1;
+            const rem = Math.max(0, state.activeBrew.stepEndsAtMs - Date.now());
+            const ready = rem <= 0;
+            const total = Math.max(1000, state.activeBrew.stepEndsAtMs - state.activeBrew.stepStartedAtMs);
+            const pct = Math.min(100, Math.max(0, ((Date.now() - state.activeBrew.stepStartedAtMs) / total) * 100));
+            const readyLabel = isLast ? "Bottle Standard Potion ✓" : `Proceed to Step ${idx + 2} →`;
+            activeHtml = `
+              <div class="parch-card p-4 border-2 border-[#7f352c] mb-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#b89262]">
+                  <div>
+                    <div class="text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#7f352c]">Auto-Brew (Standard Quality) · Step ${idx + 1} of ${rec.steps.length}</div>
+                    <h3 class="text-[19px] font-bold">${rec.name} — ${step.title}</h3>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-[12.5px] font-semibold text-[#72573c]">Real Remaining</div>
+                    <div id="brew-live-countdown" class="text-[19px] font-bold text-[#7f352c] tabular-nums">${ready ? "READY" : fmtCountdownMs(rem)}</div>
+                  </div>
+                </div>
+                <div class="task-mini-track"><div id="brew-step-fill" class="task-mini-fill" style="width:${pct.toFixed(1)}%"></div></div>
+                <p class="text-[15px] italic leading-relaxed text-[#5c432b] mt-1.5">${step.instruction}</p>
+                <div class="flex flex-wrap items-center justify-between gap-3 mt-3 pt-2.5 border-t border-[#b89262]/60">
+                  <button id="btn-cancel-brew" class="btn-parch text-[13px] text-[#7f352c]">Empty Cauldron</button>
+                  <button id="btn-next-brew-step" data-ready-label="${readyLabel}" class="btn-floo text-[14px]" ${ready ? "" : "disabled"}>
+                    ${ready ? readyLabel : "Simmering in Real Time..."}
+                  </button>
+                </div>
               </div>
-            </div>
-          `;
+            `;
+          }
         }
       }
 
@@ -5794,9 +7899,12 @@
               <p class="text-[14px] text-[#6b523a] mt-0.5">${rec.desc}</p>
               <ul class="mt-2.5 space-y-1">${ingHtml}</ul>
             </div>
-            <div class="mt-3 pt-2.5 border-t border-[#b58f5d]/40 flex items-center justify-between">
-              <span class="text-[13.5px] font-bold text-[#6b523a]">${rec.steps.length} Steps · ${fmtDuration(totalMins)} real</span>
-              <button data-brew-recipe="${rec.id}" class="btn-floo py-1.5 px-3 text-[13px]" ${canBrew ? "" : "disabled"}>Begin Brewing</button>
+            <div class="mt-3 pt-2.5 border-t border-[#b58f5d]/40 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[13px] font-bold text-[#6b523a]">${rec.steps.length} Steps · ${fmtDuration(totalMins)} auto</span>
+              <div class="flex flex-wrap gap-1.5">
+                <button data-brew-recipe="${rec.id}" data-brew-mode="auto" class="btn-parch py-1.5 px-2.5 text-[12px]" ${canBrew ? "" : "disabled"} title="Passive real-time brew (Standard Quality)">Auto-Brew</button>
+                <button data-brew-recipe="${rec.id}" data-brew-mode="manual" class="btn-floo py-1.5 px-3 text-[12px]" ${canBrew ? "" : "disabled"} title="Interactive Potion Craft workbench (up to 1.5× Masterwork Quality!)">Hand-Craft ⚗</button>
+              </div>
             </div>
           </div>`;
         }).join("")}</div>`;
@@ -5867,6 +7975,17 @@
       if (e.target.id === "btn-checkout-cart") { checkoutCart(state.activeShopId); return; }
       if (e.target.id === "btn-next-brew-step") { advanceBrewStep(); return; }
       if (e.target.id === "btn-cancel-brew") { cancelActiveBrew(); return; }
+      if (e.target.id === "btn-open-potion-craft") {
+        if (state.activeBrew) {
+          const rec = RECIPES.find((r) => r.id === state.activeBrew.recipeId);
+          if (rec) PotionCraftBench.openForRecipe(rec);
+        }
+        return;
+      }
+      const pcMortarBtn = e.target.closest("[data-pc-mortar]");
+      if (pcMortarBtn) { PotionCraftBench.loadIntoMortar(pcMortarBtn.dataset.pcMortar); return; }
+      const pcRawBtn = e.target.closest("[data-pc-raw]");
+      if (pcRawBtn) { PotionCraftBench.dropRaw(pcRawBtn.dataset.pcRaw); return; }
 
       const sellBtn = e.target.closest("[data-sell-potion]");
       if (sellBtn) { sellPotionItem(sellBtn.dataset.sellPotion, sellBtn.dataset.sellBm === "1"); return; }
@@ -5882,7 +8001,7 @@
       }
 
       const brewBtn = e.target.closest("[data-brew-recipe]");
-      if (brewBtn) { startStepwiseBrew(brewBtn.dataset.brewRecipe); return; }
+      if (brewBtn) { startStepwiseBrew(brewBtn.dataset.brewRecipe, brewBtn.dataset.brewMode || "auto"); return; }
 
       const readBtn = e.target.closest("[data-read-book]");
       if (readBtn) { openBookReader(readBtn.dataset.readBook); return; }
@@ -5895,6 +8014,17 @@
 
       const fulfillOwlBtn = e.target.closest("[data-fulfill-owl]");
       if (fulfillOwlBtn) { fulfillOwlCommission(fulfillOwlBtn.dataset.fulfillOwl); return; }
+
+      const feedCrBtn = e.target.closest("[data-feed-creature]");
+      if (feedCrBtn) { feedCreature(feedCrBtn.dataset.feedCreature); return; }
+      const groomCrBtn = e.target.closest("[data-groom-creature]");
+      if (groomCrBtn) { groomCreature(groomCrBtn.dataset.groomCreature); return; }
+      const startOutBtn = e.target.closest("[data-start-outing]");
+      if (startOutBtn) { startCreatureOuting(startOutBtn.dataset.startOuting); return; }
+      const claimOutBtn = e.target.closest("[data-claim-outing]");
+      if (claimOutBtn) { claimCreatureOuting(claimOutBtn.dataset.claimOuting); return; }
+      const encChoiceBtn = e.target.closest("[data-encounter-choice]");
+      if (encChoiceBtn) { resolveStreetEncounter(parseInt(encChoiceBtn.dataset.encounterChoice, 10)); return; }
 
       const ambPresetBtn = e.target.closest("[data-amb-preset]");
       if (ambPresetBtn) {
@@ -5936,6 +8066,9 @@
     });
     document.getElementById("btn-open-satchel").addEventListener("click", () => {
       closeAllModals(); renderSatchelModal(); document.getElementById("modal-satchel").classList.remove("hidden");
+    });
+    document.getElementById("btn-open-suitcase").addEventListener("click", () => {
+      closeAllModals(); renderSuitcaseModal(); document.getElementById("modal-suitcase").classList.remove("hidden");
     });
     document.getElementById("btn-open-compendium").addEventListener("click", () => {
       closeAllModals(); renderCompendiumModal(); document.getElementById("modal-compendium").classList.remove("hidden");
@@ -6040,6 +8173,9 @@
     startWalkerEngine();
     if (clockTimer) clearInterval(clockTimer);
     clockTimer = setInterval(updateClockUI, 1000);
+    if (new URLSearchParams(window.location.search).get("preview") === "potion-craft" && RECIPES.length > 0) {
+      setTimeout(() => PotionCraftBench.openForRecipe(RECIPES[0]), 120);
+    }
     fetchWikiThumbnailsForItems(SHOPS.slice(0, 5).flatMap((s) => s.items));
 
     // === Local Python MediaWiki Engine Bridge (v0.11 — 100% Local SQLite & Disk Cache) ===
