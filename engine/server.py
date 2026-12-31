@@ -27,6 +27,7 @@ from engine.sync_wiki import DEFAULT_OVERLAY_JSON, DEFAULT_PACK_YAML, run_sync
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 BUNDLE_ROOT = Path(getattr(sys, "_MEIPASS", PROJECT_ROOT))
 FRONTEND_HTML = BUNDLE_ROOT / "frontend" / "index.html"
+MAPS_DIR = BUNDLE_ROOT / "frontend" / "maps"
 
 ALLOWED_IMAGE_HOSTS = {"static.wikia.nocookie.net", "vignette.wikia.nocookie.net"}
 MAX_HOT_IMAGE_CACHE = 300
@@ -64,6 +65,16 @@ def serve_index() -> FileResponse:
 @app.get("/favicon.ico")
 def serve_favicon() -> Response:
     return Response(content=FAVICON_SVG, media_type="image/svg+xml", headers={"Cache-Control": "public, max-age=86400"})
+
+
+@app.get("/maps/{filename}")
+def serve_map_art(filename: str) -> Response:
+    safe_name = Path(filename).name
+    target = (MAPS_DIR / safe_name).resolve()
+    if not target.is_file() or target.parent != MAPS_DIR.resolve():
+        return Response(status_code=404)
+    media = "image/jpeg" if target.suffix.lower() in (".jpg", ".jpeg") else "image/png"
+    return FileResponse(str(target), media_type=media, headers={"Cache-Control": "public, max-age=86400"})
 
 
 @app.get("/api/status")

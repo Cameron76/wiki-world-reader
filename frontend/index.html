@@ -72,6 +72,13 @@
       width: 100vw;
       height: 100vh;
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+      touch-action: none;
       background-color: #dcc08e;
       background-image:
         var(--paper-grain),
@@ -196,14 +203,14 @@
     }
 
     .side-status-drawer {
-      position: fixed;
-      left: 18px;
-      top: 50%;
-      transform: translateY(-50%);
+      position: fixed !important;
+      left: 18px !important;
+      top: 50% !important;
+      transform: translateY(-50%) !important;
       width: 332px;
       max-height: 88vh;
       overflow-y: auto;
-      z-index: 45;
+      z-index: 45 !important;
     }
     .side-status-drawer.hidden { display: none; }
 
@@ -255,32 +262,83 @@
       z-index: 20;
     }
 
-    /* Ornate Victorian Copperplate Cameo Medallion */
+    /* Aspect-Locked 16:9 Hand-Inked Architectural Map Canvas on Aged Vellum (Non-Draggable) */
+    .map-art-frame {
+      position: relative;
+      margin-left: 28px;
+      width: min(calc(96vw - 44px), calc(92vh * 16 / 9));
+      height: min(92vh, calc((96vw - 44px) * 9 / 16));
+      flex-shrink: 0;
+      z-index: 5;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .map-art-frame > * {
+      pointer-events: auto;
+    }
+    #region-ink-map {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      opacity: 0.93;
+      transition: opacity 0.25s ease;
+    }
+    #map-callouts-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 6;
+    }
+    .map-ink-callout {
+      font-family: "IM Fell English", var(--font-body);
+      font-style: italic;
+      font-weight: 700;
+      fill: #4f341b;
+      letter-spacing: 0.14em;
+      opacity: 0.68;
+      paint-order: stroke;
+      stroke: rgba(242, 224, 186, 0.72);
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+
+    /* Ornate Victorian Copperplate Cameo Medallion (Compact so Ink Architecture Shines) */
     .shop-sketch-badge {
-      width: 54px;
-      height: 54px;
+      width: 24px;
+      height: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
       border-radius: 50%;
       background:
         radial-gradient(circle at 38% 30%, #fffaf0 0%, #f1dfc0 62%, #d5b481 100%);
-      border: 1.6px solid #765433;
+      border: 1.3px solid #765433;
       box-shadow:
-        0 0 0 2.5px rgba(250, 240, 214, 0.72),
-        0 0 0 3.6px rgba(118, 84, 51, 0.45),
-        0 4px 10px rgba(68, 42, 16, 0.28),
-        inset 0 0 10px rgba(132, 92, 46, 0.28);
-      margin-bottom: -3px;
+        0 0 0 1.8px rgba(250, 240, 214, 0.72),
+        0 2px 6px rgba(68, 42, 16, 0.34),
+        inset 0 0 5px rgba(132, 92, 46, 0.28);
+      margin-bottom: -4px;
       position: relative;
       z-index: 4;
+    }
+    .shop-sketch-badge svg {
+      width: 14px !important;
+      height: 14px !important;
     }
     .shop-sketch-badge::before {
       content: "";
       position: absolute;
-      inset: 3px;
+      inset: 2px;
       border-radius: 50%;
-      border: 0.9px dashed rgba(112, 76, 40, 0.55);
+      border: 0.75px dashed rgba(112, 76, 40, 0.55);
       pointer-events: none;
     }
     .ribbon-shop-marker.knockturn .shop-sketch-badge {
@@ -288,24 +346,27 @@
         radial-gradient(circle at 38% 30%, #4b392c 0%, #2d2119 72%, #1d1510 100%);
       border-color: #b58d5e;
       box-shadow:
-        0 0 0 2.5px rgba(46, 33, 25, 0.8),
-        0 0 0 3.6px rgba(181, 141, 94, 0.5),
-        0 5px 12px rgba(18, 10, 5, 0.46),
-        inset 0 0 10px rgba(18, 10, 5, 0.55);
+        0 0 0 2px rgba(46, 33, 25, 0.8),
+        0 4px 10px rgba(18, 10, 5, 0.5),
+        inset 0 0 6px rgba(18, 10, 5, 0.55);
     }
     .ribbon-shop-marker.knockturn .shop-sketch-badge::before {
       border-color: rgba(210, 174, 122, 0.45);
     }
 
-    /* Intricate Multi-Fold British Heraldic Scroll Ribbon */
+    /* Sleek Multi-Fold British Heraldic Scroll Ribbon */
     .classical-ribbon {
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 184px;
-      padding: 9px 44px 14px 44px;
+      min-width: 102px;
+      padding: 4px 18px 7px 18px;
+      opacity: 0.94;
       animation: ribbonSway 5.8s ease-in-out infinite;
+    }
+    .ribbon-shop-marker:hover .classical-ribbon {
+      opacity: 1;
     }
     .ribbon-shop-marker:nth-child(2n) .classical-ribbon { animation-delay: -1.9s; }
     .ribbon-shop-marker:nth-child(3n) .classical-ribbon { animation-delay: -3.7s; }
@@ -317,21 +378,21 @@
       height: 100%;
       pointer-events: none;
       overflow: visible;
-      filter: drop-shadow(0 3px 5px rgba(68, 42, 18, 0.25));
+      filter: drop-shadow(0 2px 4px rgba(56, 32, 12, 0.30));
     }
 
     .classical-ribbon-label {
       position: relative;
       z-index: 2;
-      transform: translateY(-2px);
+      transform: translateY(-1.5px);
       font-family: "IM Fell English", var(--font-body);
-      font-size: 13px;
+      font-size: 11px;
       font-weight: 700;
       font-style: italic;
-      letter-spacing: 0.03em;
-      color: #462f1b;
+      letter-spacing: 0.02em;
+      color: #3f2714;
       white-space: nowrap;
-      text-shadow: 0 1px 0 rgba(255, 250, 236, 0.78);
+      text-shadow: 0 1px 0 rgba(255, 250, 236, 0.85);
     }
     .ribbon-shop-marker.knockturn .classical-ribbon-label {
       color: #ecd9b8;
@@ -897,8 +958,8 @@
 <body>
   <div id="floo-flash"></div>
 
-  <!-- FULL-SCREEN EXPANDED MARAUDER'S MAP STAGE (ZERO SCROLLING) -->
-  <div class="map-stage" id="street-map">
+  <!-- FULL-SCREEN EXPANDED MARAUDER'S MAP STAGE (ZERO SCROLLING, NON-DRAGGABLE) -->
+  <div class="map-stage" id="street-map" ondragstart="return false;">
     <div class="sanctuary-frame"></div>
 
     <!-- TOP-LEFT ENGRAVED CARTOGRAPHER'S CARTOUCHE & FLOO BUTTON -->
@@ -953,44 +1014,41 @@
       </div>
     </div>
 
-    <!-- HAND-DRAWN WINDING INK STREETS, KNOCKTURN BRANCH & COMPASS ROSE -->
+    <!-- VICTORIAN CORNER FILIGREE & 16-POINT COMPASS ROSE OVERLAY -->
     <svg id="map-roads-svg" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1440 900" preserveAspectRatio="none">
-      <path d="M 150 740 C 310 660, 420 560, 620 490 C 810 425, 910 315, 1180 225" fill="none" stroke="#7c5531" stroke-width="46" stroke-linecap="round" opacity="0.12" />
-      <path d="M 150 740 C 310 660, 420 560, 620 490 C 810 425, 910 315, 1180 225" fill="none" stroke="#6b4827" stroke-width="2" stroke-dasharray="7 8" opacity="0.42" />
-      <path d="M 210 340 C 440 240, 740 190, 1210 385" fill="none" stroke="#7c5531" stroke-width="30" stroke-linecap="round" opacity="0.1" />
-      <path d="M 210 340 C 440 240, 740 190, 1210 385" fill="none" stroke="#6b4827" stroke-width="1.6" stroke-dasharray="5 7" opacity="0.38" />
-      <path d="M 760 445 Q 990 545, 1185 685" fill="none" stroke="#4d3422" stroke-width="26" stroke-linecap="round" opacity="0.13" />
-      <path d="M 760 445 Q 990 545, 1185 685" fill="none" stroke="#4d3422" stroke-width="1.6" stroke-dasharray="4 6" opacity="0.44" />
       <!-- Intricate Victorian Corner Filigree Flourishes -->
-      <g stroke="#735232" fill="none" stroke-width="1.1" opacity="0.45">
+      <g stroke="#735232" fill="none" stroke-width="1.1" opacity="0.48">
         <path d="M 28 60 Q 28 28 60 28 M 36 52 Q 36 36 52 36 M 28 44 Q 44 44 44 28" />
         <path d="M 1412 60 Q 1412 28 1380 28 M 1404 52 Q 1404 36 1388 36 M 1412 44 Q 1396 44 1396 28" />
         <path d="M 28 840 Q 28 872 60 872 M 36 848 Q 36 864 52 864 M 28 856 Q 44 856 44 872" />
         <path d="M 1412 840 Q 1412 872 1380 872 M 1404 848 Q 1404 864 1388 864 M 1412 856 Q 1396 856 1396 872" />
       </g>
       <!-- Detailed 16-Point Antique Mariner's Compass Rose -->
-      <g transform="translate(96, 804)" stroke="#6c4b2b" fill="none" opacity="0.62">
-        <circle cx="0" cy="0" r="36" stroke-width="1.3" />
-        <circle cx="0" cy="0" r="31" stroke-width="0.7" />
-        <circle cx="0" cy="0" r="24" stroke-dasharray="1.8 2.6" stroke-width="0.9" />
-        <!-- Intercardinal points -->
-        <path d="M 0 -24 L 4 -4 L 24 0 L 4 4 L 0 24 L -4 4 L -24 0 L -4 -4 Z" transform="rotate(45)" fill="#7d5834" fill-opacity="0.18" stroke-width="0.85" />
-        <!-- Main Cardinal 4-point star with engraved half-shading -->
-        <path d="M 0 -42 L 7 -7 L 42 0 L 7 7 L 0 42 L -7 7 L -42 0 L -7 -7 Z" fill="#f7ebd2" fill-opacity="0.4" stroke-width="1.15" />
-        <path d="M 0 -42 L 7 -7 L 0 0 Z" fill="#6b4827" fill-opacity="0.58" stroke="none" />
-        <path d="M 42 0 L 7 7 L 0 0 Z" fill="#6b4827" fill-opacity="0.58" stroke="none" />
-        <path d="M 0 42 L -7 7 L 0 0 Z" fill="#6b4827" fill-opacity="0.58" stroke="none" />
-        <path d="M -42 0 L -7 -7 L 0 0 Z" fill="#6b4827" fill-opacity="0.58" stroke="none" />
-        <circle cx="0" cy="0" r="3.5" fill="#fbf2df" stroke-width="1.1" />
-        <text x="0" y="-46" text-anchor="middle" font-size="11" font-weight="bold" font-style="italic" fill="#5c3e22" stroke="none">N</text>
-        <text x="0" y="54" text-anchor="middle" font-size="9" font-weight="bold" font-style="italic" fill="#6b4827" stroke="none">S</text>
-        <text x="48" y="3" text-anchor="middle" font-size="9" font-weight="bold" font-style="italic" fill="#6b4827" stroke="none">E</text>
-        <text x="-48" y="3" text-anchor="middle" font-size="9" font-weight="bold" font-style="italic" fill="#6b4827" stroke="none">W</text>
+      <g transform="translate(88, 812)" stroke="#6c4b2b" fill="none" opacity="0.64">
+        <circle cx="0" cy="0" r="34" stroke-width="1.3" />
+        <circle cx="0" cy="0" r="29" stroke-width="0.7" />
+        <circle cx="0" cy="0" r="22" stroke-dasharray="1.8 2.6" stroke-width="0.9" />
+        <path d="M 0 -22 L 4 -4 L 22 0 L 4 4 L 0 22 L -4 4 L -22 0 L -4 -4 Z" transform="rotate(45)" fill="#7d5834" fill-opacity="0.18" stroke-width="0.85" />
+        <path d="M 0 -40 L 6.5 -6.5 L 40 0 L 6.5 6.5 L 0 40 L -6.5 6.5 L -40 0 L -6.5 -6.5 Z" fill="#f7ebd2" fill-opacity="0.4" stroke-width="1.15" />
+        <path d="M 0 -40 L 6.5 -6.5 L 0 0 Z" fill="#6b4827" fill-opacity="0.58" stroke="none" />
+        <path d="M 40 0 L 6.5 6.5 L 0 0 Z" fill="#6b4827" fill-opacity="0.58" stroke="none" />
+        <path d="M 0 40 L -6.5 6.5 L 0 0 Z" fill="#6b4827" fill-opacity="0.58" stroke="none" />
+        <path d="M -40 0 L -6.5 -6.5 L 0 0 Z" fill="#6b4827" fill-opacity="0.58" stroke="none" />
+        <circle cx="0" cy="0" r="3.2" fill="#fbf2df" stroke-width="1.1" />
+        <text x="0" y="-44" text-anchor="middle" font-size="11" font-weight="bold" font-style="italic" fill="#5c3e22" stroke="none">N</text>
+        <text x="0" y="51" text-anchor="middle" font-size="9" font-weight="bold" font-style="italic" fill="#6b4827" stroke="none">S</text>
+        <text x="45" y="3" text-anchor="middle" font-size="9" font-weight="bold" font-style="italic" fill="#6b4827" stroke="none">E</text>
+        <text x="-45" y="3" text-anchor="middle" font-size="9" font-weight="bold" font-style="italic" fill="#6b4827" stroke="none">W</text>
       </g>
     </svg>
 
-    <!-- LIVE WALKING FOOTPRINTS & RARE EASTER EGGS LAYER -->
-    <div id="map-walkers-layer"></div>
+    <!-- ASPECT-LOCKED 16:9 HAND-INKED ARCHITECTURAL MAP + WALKERS + SHOP PINS -->
+    <div class="map-art-frame" id="map-art-frame">
+      <img id="region-ink-map" src="/maps/diagon.png?v=3" alt="Hand-drawn Wizarding Map" draggable="false" />
+      <svg id="map-callouts-svg" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMid meet"></svg>
+      <!-- LIVE WALKING FOOTPRINTS & RARE EASTER EGGS LAYER -->
+      <div id="map-walkers-layer"></div>
+    </div>
 
     <!-- LEFT-EDGE SIDE STATUS BUTTON (WITH MINI REAL-TIME CLOCK) -->
     <button id="btn-toggle-status" class="side-status-tab" title="Open Traveller's Ledger & Pocket Watch">
@@ -1891,7 +1949,7 @@
       {
         id: "leaky_cauldron", region: "diagon",
         name: "The Leaky Cauldron", shortName: "Leaky Cauldron",
-        x: 12, y: 81, wikiSlug: "Leaky_Cauldron",
+        x: 77, y: 65, wikiSlug: "Leaky_Cauldron",
         subtitle: "Tom's historic London wizarding inn & pub. Rent is 7S/night; public Floo fireplace & private upstairs Cauldron Bench.",
         hasInn: true, hasBrewingBench: true, innRateKnuts: toKnuts(0, 7, 0), innRestEnergy: 38,
         jobs: [
@@ -1910,7 +1968,7 @@
       {
         id: "copper_kettle", region: "diagon",
         name: "The Copper Kettle Tavern", shortName: "Copper Kettle",
-        x: 28, y: 73, wikiSlug: "Diagon_Alley",
+        x: 68, y: 82, wikiSlug: "Diagon_Alley",
         subtitle: "Cosy Diagon Alley chophouse famous for hot shepherd's pies, treacle tart, and chilled pumpkin juice.",
         jobs: [{ id: "job_kettle_wait", title: "Wait Tables at Dinner Rush", payKnuts: toKnuts(0, 5, 10), durationMins: 150, desc: "Serve treacle tart and roast beef to Ministry clerks." }],
         items: [
@@ -1923,7 +1981,7 @@
       {
         id: "potages_cauldrons", region: "diagon",
         name: "Potage's Cauldron Shop", shortName: "Potage's Cauldrons",
-        x: 45, y: 81, wikiSlug: "Potage%27s_Cauldron_Shop",
+        x: 67, y: 45, wikiSlug: "Potage%27s_Cauldron_Shop",
         subtitle: "Cauldrons — All Sizes — Copper, Brass, Pewter, Silver — Self-Stirring — Collapsible. Upgrade gear for better brewing.",
         jobs: [{ id: "job_polish", title: "Polish Pewter & Brass Cauldrons", payKnuts: toKnuts(0, 4, 10), durationMins: 150, desc: "Buff display cauldrons gleaming bright for window shoppers." }],
         items: [
@@ -1944,7 +2002,7 @@
       {
         id: "slug_jiggers", region: "diagon",
         name: "Slug & Jiggers Apothecary", shortName: "Slug & Jiggers",
-        x: 19, y: 58, wikiSlug: "Slug_%26_Jiggers_Apothecary",
+        x: 76, y: 33, wikiSlug: "Slug_%26_Jiggers_Apothecary",
         subtitle: "Barrels of slimy things on the floor, jars of herbs, dried roots, and bright powders lining the walls.",
         buysPotions: true,
         jobs: [{ id: "job_crush_beetles", title: "Grind Beetle Eyes & Roots", payKnuts: toKnuts(0, 5, 10), durationMins: 180, desc: "Measure and mortar basic apothecary stock without spilling." }],
@@ -1962,7 +2020,7 @@
       {
         id: "mr_mulpepper", region: "diagon",
         name: "Mr Mulpepper's Apothecary", shortName: "Mr Mulpepper's",
-        x: 38, y: 63, wikiSlug: "Mr_Mulpepper%27s_Apothecary",
+        x: 88, y: 42, wikiSlug: "Mr_Mulpepper%27s_Apothecary",
         subtitle: "Established 1106. Rare animal parts, ready-brewed phials, and high-grade apothecary supplies.",
         buysPotions: true,
         items: [
@@ -1983,7 +2041,7 @@
       {
         id: "rare_herbology", region: "diagon",
         name: "Rare Herbology Conservatory", shortName: "Herbology Greenhouse",
-        x: 58, y: 69, wikiSlug: "Herbology",
+        x: 55, y: 54, wikiSlug: "Herbology",
         subtitle: "Glass-roofed Diagon Alley conservatory supplying fresh roots, barks, leaves, and Wiki-synced magical flora.",
         syncBucket: "herbs",
         jobs: [{ id: "job_repot", title: "Repot Young Mandrakes", payKnuts: toKnuts(0, 6, 0), durationMins: 180, desc: "Earmuffs provided. Careful handling earns steady Sickles." }],
@@ -2003,7 +2061,7 @@
       {
         id: "flourish_blotts", region: "diagon",
         name: "Flourish and Blotts", shortName: "Flourish & Blotts",
-        x: 54, y: 48, wikiSlug: "Flourish_and_Blotts",
+        x: 53, y: 21, wikiSlug: "Flourish_and_Blotts",
         subtitle: "North Side, Diagon Alley. Floor-to-ceiling shelves stocked with every Hogwarts textbook and major wizarding publication.",
         jobs: [{ id: "job_shelve_books", title: "Restock Textbook Towers", payKnuts: toKnuts(0, 4, 20), durationMins: 150, desc: "Sort incoming crates of Standard Books of Spells." }],
         items: [
@@ -2035,7 +2093,7 @@
       {
         id: "secondhand_books", region: "diagon",
         name: "Second-Hand Bookshop", shortName: "Second-Hand Books",
-        x: 83, y: 25, wikiSlug: "Second-Hand_Bookshop",
+        x: 66, y: 21, wikiSlug: "Second-Hand_Bookshop",
         subtitle: "Dog-eared potion pamphlets, annotated margins, and Wiki-synced books & potion archives.",
         syncBucket: "books",
         items: [
@@ -2046,14 +2104,14 @@
       {
         id: "gringotts", region: "diagon",
         name: "Gringotts Wizarding Bank", shortName: "Gringotts Bank",
-        x: 63, y: 20, wikiSlug: "Gringotts_Wizarding_Bank",
+        x: 35, y: 24, wikiSlug: "Gringotts_Wizarding_Bank",
         subtitle: "Snow-white marble halls run by Goblins. Store your Galleons safely and earn 3% daily vault interest.",
         hasBank: true, items: []
       },
       {
         id: "eeylops_owls", region: "diagon",
         name: "Eeylops Owl Emporium", shortName: "Eeylops Owls",
-        x: 14, y: 38, wikiSlug: "Eeylops_Owl_Emporium",
+        x: 57, y: 38, wikiSlug: "Eeylops_Owl_Emporium",
         hasOwlPost: true,
         subtitle: "Tawny, Screech, Barn, Brown, and Snowy owls. Owned owls run daily post deliveries and accept Owl Post commissions.",
         jobs: [{ id: "job_feed_owls", title: "Clean Perches & Feed Owls", payKnuts: toKnuts(0, 4, 0), durationMins: 120, desc: "Deliver owl treats and tidy the darkened rafters." }],
@@ -2067,7 +2125,7 @@
       {
         id: "magical_menagerie", region: "diagon",
         name: "Magical Menagerie", shortName: "Magical Menagerie",
-        x: 33, y: 44, wikiSlug: "Magical_Menagerie",
+        x: 26, y: 34, wikiSlug: "Magical_Menagerie",
         subtitle: "Cramped, noisy pet shop selling legal wizarding companions, tonics, and gentle familiars.",
         items: [
           { id: "pet_puffskein", name: "Puffskein (XX)", type: "pet", dailyIncomeKnuts: toKnuts(0, 1, 15), priceKnuts: toKnuts(3, 0, 0), wikiSlug: "Puffskein", desc: "Custard-coloured fluffball that hums contentedly. Brings 1S 15K/day in tips." },
@@ -2079,7 +2137,7 @@
       {
         id: "ministry_creatures", region: "diagon",
         name: "Ministry-Licensed Creatures", shortName: "Licensed Creatures",
-        x: 22, y: 20, wikiSlug: "Department_for_the_Regulation_and_Control_of_Magical_Creatures",
+        x: 13.5, y: 52, wikiSlug: "Department_for_the_Regulation_and_Control_of_Magical_Creatures",
         subtitle: "Strictly compliant with Ministry law: stocks only X–XXX creatures. (Restricted XXXX–XXXXX species are in Knockturn Alley.)",
         syncBucket: "creatures",
         items: [
@@ -2092,7 +2150,7 @@
       {
         id: "florean_fortescue", region: "diagon",
         name: "Florean Fortescue's Parlour", shortName: "Fortescue's Parlour",
-        x: 72, y: 54, wikiSlug: "Florean_Fortescue%27s_Ice_Cream_Parlour",
+        x: 41, y: 56, wikiSlug: "Florean_Fortescue%27s_Ice_Cream_Parlour",
         subtitle: "Sunny outdoor tables serving towering sundaes and chilled treats for tired travellers.",
         items: [
           { id: "ice_vanilla", name: "Simple Vanilla Ice Cream", type: "food", energyRestore: 20, priceKnuts: toKnuts(0, 1, 10), wikiSlug: "Ice_cream", desc: "Cool, sweet scoop topped with colourful hundreds and thousands." },
@@ -2104,7 +2162,7 @@
       {
         id: "gambol_japes", region: "diagon",
         name: "Gambol and Japes Joke Shop", shortName: "Gambol & Japes",
-        x: 86, y: 44, wikiSlug: "Gambol_and_Japes_Wizarding_Joke_Shop",
+        x: 18, y: 27, wikiSlug: "Gambol_and_Japes_Wizarding_Joke_Shop",
         subtitle: "Dr Filibuster's fireworks, Stink Pellets, and mischievous novelties.",
         items: [
           { id: "joke_stink_single", name: "Stink Pellet (Single)", type: "curio", priceKnuts: 20, wikiSlug: "Stink_Pellet", desc: "20 Knuts each—clears a crowded corridor in seconds." },
@@ -2115,7 +2173,7 @@
       {
         id: "ollivanders", region: "diagon",
         name: "Ollivanders: Makers of Fine Wands", shortName: "Ollivanders",
-        x: 42, y: 25, wikiSlug: "Ollivanders",
+        x: 9.5, y: 38, wikiSlug: "Ollivanders",
         subtitle: "Makers of Fine Wands since 382 B.C. Remember: the wand chooses the wizard.",
         items: [
           { id: "wand_holly_phoenix", name: "Holly & Phoenix Feather Wand (11\")", type: "curio", priceKnuts: toKnuts(7, 0, 0), wikiSlug: "Wand", desc: "Canon 7 Galleons. Supple wand with rare phoenix feather core." },
@@ -2126,7 +2184,7 @@
       {
         id: "borgin_burkes", region: "diagon",
         name: "Borgin and Burkes (Knockturn Alley)", shortName: "Borgin & Burkes",
-        x: 81, y: 74, isKnockturn: true, buysAllPotions: true, syncBucket: "blackmarket",
+        x: 22, y: 66, isKnockturn: true, buysAllPotions: true, syncBucket: "blackmarket",
         wikiSlug: "Borgin_and_Burkes",
         subtitle: "Dim, dusty shop in Knockturn Alley. Buys ANY brewed potion no questions asked, and trades banned Dark Arts artifacts & restricted XXXX–XXXXX creatures.",
         jobs: [{ id: "job_catalogue_dark", title: "Appraise Unlabelled Curios", payKnuts: toKnuts(0, 8, 0), durationMins: 240, desc: "High-risk work handling cursed trinkets behind locked shutters." }],
@@ -2147,7 +2205,7 @@
       {
         id: "three_broomsticks", region: "hogsmeade",
         name: "The Three Broomsticks", shortName: "Three Broomsticks",
-        x: 18, y: 75, wikiSlug: "Three_Broomsticks_Inn",
+        x: 34, y: 74, wikiSlug: "Three_Broomsticks_Inn",
         subtitle: "Madam Rosmerta's warm Hogsmeade pub serving foaming Butterbeer, mulled mead, and Highland fare.",
         jobs: [{ id: "job_rosmerta", title: "Pour Butterbeer for Rosmerta", payKnuts: toKnuts(0, 5, 15), durationMins: 180, desc: "Keep the mugs flowing during a chilly Highland weekend rush." }],
         items: [
@@ -2161,7 +2219,7 @@
       {
         id: "hogs_head", region: "hogsmeade",
         name: "The Hog's Head", shortName: "The Hog's Head",
-        x: 79, y: 74, isKnockturn: true, buysAllPotions: true,
+        x: 89, y: 81, isKnockturn: true, buysAllPotions: true,
         wikiSlug: "Hog%27s_Head_Inn",
         subtitle: "Aberforth Dumbledore's dim, goat-scented pub. Buys ANY brewed potion—no questions asked.",
         jobs: [{ id: "job_hogs_goats", title: "Tend the Goats Out Back", payKnuts: toKnuts(0, 4, 20), durationMins: 150, desc: "Feed Aberforth's stubborn herd and sweep the yard." }],
@@ -2174,7 +2232,7 @@
       {
         id: "puddifoots", region: "hogsmeade",
         name: "Madam Puddifoot's Tea Shop", shortName: "Madam Puddifoot's",
-        x: 24, y: 52, wikiSlug: "Madam_Puddifoot%27s_Tea_Shop",
+        x: 88, y: 21, wikiSlug: "Madam_Puddifoot%27s_Tea_Shop",
         subtitle: "Steamy, lace-draped tearoom down a quiet side street. Famous haunt for Hogwarts couples, fragrant teas, and delicate pastries.",
         items: [
           { id: "tea_rosehip", name: "Rosehip & Honey Tea", type: "food", energyRestore: 28, priceKnuts: toKnuts(0, 2, 0), wikiSlug: "Madam_Puddifoot%27s_Tea_Shop", desc: "Served in china teacups beneath floating golden cherubs." },
@@ -2186,7 +2244,7 @@
       {
         id: "honeydukes", region: "hogsmeade",
         name: "Honeydukes Sweetshop", shortName: "Honeydukes",
-        x: 51, y: 56, wikiSlug: "Honeydukes",
+        x: 55, y: 56, wikiSlug: "Honeydukes",
         subtitle: "Shelves upon shelves of Britain's most succulent wizarding sweets—from Chocolate Frogs to Fizzing Whizzbees.",
         jobs: [{ id: "job_fudge", title: "Stir Ambrosius Flume's Fudge Vats", payKnuts: toKnuts(0, 5, 0), durationMins: 150, desc: "Wrap creamy nougat and sort Bertie Bott's boxes." }],
         items: [
@@ -2201,7 +2259,7 @@
       {
         id: "zonkos", region: "hogsmeade",
         name: "Zonko's Joke Shop", shortName: "Zonko's Jokes",
-        x: 77, y: 48, wikiSlug: "Zonko%27s_Joke_Shop",
+        x: 64, y: 47, wikiSlug: "Zonko%27s_Joke_Shop",
         subtitle: "Fred and George's favourite Hogsmeade haunt, packed with Dungbombs, Hiccough Sweets, and Frog Spawn Soap.",
         items: [
           { id: "zonko_dungbomb", name: "Dungbombs (Box of 6)", type: "curio", priceKnuts: toKnuts(0, 3, 0), wikiSlug: "Dungbomb", desc: "Explodes in a cloud of unmistakable stench." },
@@ -2213,7 +2271,7 @@
       {
         id: "dervish_banges", region: "hogsmeade",
         name: "Dervish and Banges", shortName: "Dervish & Banges",
-        x: 19, y: 27, wikiSlug: "Dervish_and_Banges",
+        x: 90, y: 55, wikiSlug: "Dervish_and_Banges",
         subtitle: "High Street purveyors & repairers of fine magical instruments, Sneakoscopes, and Omnioculars.",
         jobs: [{ id: "job_calibrate_omni", title: "Calibrate Brass Omnioculars", payKnuts: toKnuts(0, 6, 15), durationMins: 180, desc: "Tune replay lenses and brass gears for visiting Quidditch fans." }],
         items: [
@@ -2226,7 +2284,7 @@
       {
         id: "scrivenshafts", region: "hogsmeade",
         name: "Scrivenshaft's Quill Shop", shortName: "Scrivenshaft's",
-        x: 41, y: 22, wikiSlug: "Scrivenshaft%27s_Quill_Shop",
+        x: 82, y: 41, wikiSlug: "Scrivenshaft%27s_Quill_Shop",
         subtitle: "High Street stationers stocked with pheasant-feather quills, colour-changing inks, and fine parchment rolls.",
         items: [
           { id: "quill_pheasant", name: "Black-and-Gold Pheasant Quill", type: "curio", priceKnuts: toKnuts(0, 15, 0), wikiSlug: "Scrivenshaft%27s_Quill_Shop", desc: "Hermione Granger's preferred writing quill (15 Sickles)." },
@@ -2238,7 +2296,7 @@
       {
         id: "gladrags", region: "hogsmeade",
         name: "Gladrags Wizardwear", shortName: "Gladrags",
-        x: 63, y: 28, wikiSlug: "Gladrags_Wizardwear",
+        x: 73, y: 46, wikiSlug: "Gladrags_Wizardwear",
         subtitle: "London, Paris, and Hogsmeade! Cloaks, eccentric socks, and protective Dragon-Hide Brewing Gloves.",
         items: [
           { id: "gear_dragon_gloves", name: "Dragon-Hide Brewing Gloves", type: "gear", gearSlot: "phials", tier: 3, speedBonus: 0.12, valueBonus: 0.16, priceKnuts: toKnuts(12, 0, 0), wikiSlug: "Dragon-hide_gloves", desc: "Shields hands from caustic fumes (-12% Brew Time per brew, +16% potion value)." },
@@ -2250,7 +2308,7 @@
       {
         id: "hogsmeade_post", region: "hogsmeade",
         name: "Hogsmeade Post Office", shortName: "Owl Post Office",
-        x: 84, y: 23, wikiSlug: "Hogsmeade_Post_Office",
+        x: 54, y: 73, wikiSlug: "Hogsmeade_Post_Office",
         hasOwlPost: true,
         subtitle: "At least two hundred owls perched on colour-coded shelves ready for local dispatch and Owl Post commissions.",
         jobs: [{ id: "job_owl_post", title: "Sort Colour-Coded Owl Parcels", payKnuts: toKnuts(0, 6, 0), durationMins: 180, desc: "Match express letters to Tawny and Snowy couriers." }],
@@ -2261,7 +2319,7 @@
       {
         id: "shrieking_shack", region: "hogsmeade",
         name: "Shrieking Shack Outskirts", shortName: "Shrieking Shack",
-        x: 44, y: 81, wikiSlug: "Shrieking_Shack",
+        x: 41, y: 36, wikiSlug: "Shrieking_Shack",
         subtitle: "Boarded-up hillside house overlooking Hogsmeade. Wild magical herbs grow along the overgrown fence.",
         jobs: [{ id: "job_forage_shack", title: "Forage Wild Highland Herbs", payKnuts: toKnuts(0, 4, 15), durationMins: 120, desc: "Gather wild dittany & daisy roots along the misty footpath." }],
         items: []
@@ -2270,7 +2328,7 @@
       // -------------------- ST. MUNGO'S HOSPITAL (NEW MAP REGION) --------------------
       {
         id: "mungos_reception", region: "st_mungos",
-        name: "Welcome Desk & Triage", shortName: "Welcome Desk", x: 18, y: 74,
+        name: "Welcome Desk & Triage", shortName: "Welcome Desk", x: 22, y: 74,
         wikiSlug: "St_Mungo%27s_Hospital_for_Magical_Maladies_and_Injuries",
         subtitle: "Ground Floor Reception · Healer intake, emergency triage & advice",
         items: [
@@ -2286,7 +2344,7 @@
       },
       {
         id: "mungos_artefacts", region: "st_mungos",
-        name: "First Floor · Artefact Accidents", shortName: "Artefact Accidents", x: 42, y: 63,
+        name: "First Floor · Artefact Accidents", shortName: "Artefact Accidents", x: 50, y: 72,
         wikiSlug: "Artefact_Accidents",
         subtitle: "Cauldron explosions, backfiring wands & cursed trinkets",
         items: [
@@ -2298,7 +2356,7 @@
       },
       {
         id: "mungos_creatures", region: "st_mungos",
-        name: "Second Floor · Creature Injuries", shortName: "Creature Injuries", x: 70, y: 68,
+        name: "Second Floor · Creature Injuries", shortName: "Creature Injuries", x: 76, y: 66,
         wikiSlug: "Creature-Induced_Injuries",
         subtitle: "Bites, stings, burns & venomous creature wounds",
         items: [
@@ -2310,7 +2368,7 @@
       },
       {
         id: "mungos_bugs", region: "st_mungos",
-        name: "Third Floor · Magical Bugs", shortName: "Magical Bugs", x: 25, y: 36,
+        name: "Third Floor · Magical Bugs", shortName: "Magical Bugs", x: 31, y: 40,
         wikiSlug: "Magical_Bugs",
         subtitle: "Dragon Pox, Spattergroit & persistent wizarding fevers",
         items: [
@@ -2323,7 +2381,7 @@
       },
       {
         id: "mungos_spells", region: "st_mungos",
-        name: "Fourth Floor · Spell Damage", shortName: "Spell Damage", x: 54, y: 26,
+        name: "Fourth Floor · Spell Damage", shortName: "Spell Damage", x: 55, y: 36,
         wikiSlug: "Spell_Damage",
         subtitle: "Unliftable jinxes, hexes & long-term ward recovery",
         items: [],
@@ -2333,7 +2391,7 @@
       },
       {
         id: "mungos_tearoom", region: "st_mungos",
-        name: "Fifth Floor · Tea Room & Shop", shortName: "Hospital Tea Room", x: 80, y: 34,
+        name: "Fifth Floor · Tea Room & Shop", shortName: "Hospital Tea Room", x: 78, y: 35,
         wikiSlug: "St_Mungo%27s_Hospital_for_Magical_Maladies_and_Injuries",
         subtitle: "Warm broth, tea & nourishing meals for recovering wizards",
         items: [
@@ -2616,17 +2674,143 @@
       return chosen;
     }
 
-    function spawnWalker() {
-      const regionShops = SHOPS.filter((s) => s.region === state.region);
-      if (regionShops.length < 2) return;
-      const startShop = regionShops[Math.floor(Math.random() * regionShops.length)];
-      let endShop = regionShops[Math.floor(Math.random() * regionShops.length)];
-      if (endShop.id === startShop.id) endShop = regionShops[(regionShops.indexOf(startShop) + 1) % regionShops.length];
+    // Street-accurate waypoint graphs (x%, y% on 16:9 map art) so footprints follow roads, lanes & stairs
+    const REGION_ROAD_GRAPHS = {
+      diagon: {
+        nodes: {
+          cc_sw: { x: 73, y: 92 },
+          cc_mid: { x: 82, y: 76 },
+          cc_ne: { x: 91, y: 56 },
+          lc_yard: { x: 74, y: 53 },
+          da_e1: { x: 73, y: 44 },
+          da_e2: { x: 68, y: 33 },
+          da_c1: { x: 58, y: 31 },
+          da_c2: { x: 47, y: 36 },
+          da_gringotts: { x: 36, y: 40 },
+          da_w1: { x: 25, y: 39 },
+          da_w2: { x: 15, y: 41 },
+          da_w3: { x: 6, y: 46 },
+          plaza_s: { x: 43, y: 52 },
+          garden_path: { x: 57, y: 60 },
+          ka_entry: { x: 36, y: 49, knockturn: true },
+          ka_mid: { x: 28, y: 60, knockturn: true },
+          ka_deep: { x: 19, y: 73, knockturn: true },
+          ka_end: { x: 24, y: 84, knockturn: true }
+        },
+        edges: [
+          ["cc_sw", "cc_mid"], ["cc_mid", "cc_ne"],
+          ["cc_mid", "lc_yard"], ["lc_yard", "da_e1"], ["da_e1", "da_e2"],
+          ["da_e2", "da_c1"], ["da_c1", "da_c2"], ["da_c2", "da_gringotts"],
+          ["da_gringotts", "da_w1"], ["da_w1", "da_w2"], ["da_w2", "da_w3"],
+          ["da_gringotts", "ka_entry"], ["ka_entry", "ka_mid"], ["ka_mid", "ka_deep"], ["ka_deep", "ka_end"],
+          ["da_gringotts", "plaza_s"], ["plaza_s", "garden_path"], ["garden_path", "lc_yard"]
+        ]
+      },
+      hogsmeade: {
+        nodes: {
+          hm_w0: { x: 6, y: 44 },
+          hm_cross: { x: 19, y: 50 },
+          hm_station: { x: 24, y: 42 },
+          hm_r1: { x: 33, y: 58 },
+          hm_r2: { x: 47, y: 66 },
+          hm_r3: { x: 58, y: 63 },
+          hm_r4: { x: 68, y: 56 },
+          hm_r5: { x: 80, y: 52 },
+          hm_e_end: { x: 93, y: 46 },
+          hm_shack_turn: { x: 34, y: 49 },
+          hm_shack_gate: { x: 40, y: 44 },
+          hm_pudd_lane: { x: 84, y: 37 },
+          hm_pudd_gate: { x: 84, y: 28 },
+          hm_hh_lane: { x: 83, y: 66 },
+          hm_hh_end: { x: 86, y: 86 }
+        },
+        edges: [
+          ["hm_w0", "hm_cross"], ["hm_cross", "hm_station"],
+          ["hm_cross", "hm_r1"], ["hm_r1", "hm_r2"], ["hm_r2", "hm_r3"],
+          ["hm_r3", "hm_r4"], ["hm_r4", "hm_r5"], ["hm_r5", "hm_e_end"],
+          ["hm_r1", "hm_shack_turn"], ["hm_shack_turn", "hm_shack_gate"],
+          ["hm_r5", "hm_pudd_lane"], ["hm_pudd_lane", "hm_pudd_gate"],
+          ["hm_r5", "hm_hh_lane"], ["hm_hh_lane", "hm_hh_end"]
+        ]
+      },
+      st_mungos: {
+        nodes: {
+          mg_entry: { x: 14, y: 86 },
+          mg_lobby: { x: 24, y: 77 },
+          mg_corridor_l: { x: 34, y: 67 },
+          mg_stairs_mid: { x: 42, y: 54 },
+          mg_ward1: { x: 50, y: 74 },
+          mg_ward3: { x: 33, y: 44 },
+          mg_upper_hall: { x: 54, y: 42 },
+          mg_stairs_r: { x: 64, y: 52 },
+          mg_ward2: { x: 76, y: 66 },
+          mg_tearoom: { x: 77, y: 40 }
+        },
+        edges: [
+          ["mg_entry", "mg_lobby"], ["mg_lobby", "mg_corridor_l"],
+          ["mg_corridor_l", "mg_stairs_mid"], ["mg_corridor_l", "mg_ward1"],
+          ["mg_stairs_mid", "mg_ward3"], ["mg_stairs_mid", "mg_upper_hall"],
+          ["mg_upper_hall", "mg_stairs_r"], ["mg_stairs_r", "mg_ward2"],
+          ["mg_upper_hall", "mg_tearoom"]
+        ]
+      }
+    };
 
+    function pickStreetRoute(region, allowKnockturn = false, preferKnockturn = false) {
+      const graph = REGION_ROAD_GRAPHS[region] || REGION_ROAD_GRAPHS.diagon;
+      const keys = Object.keys(graph.nodes).filter((k) => allowKnockturn || !graph.nodes[k].knockturn);
+      const allowedSet = new Set(keys);
+      const adj = {};
+      for (const k of keys) adj[k] = [];
+      for (const [a, b] of graph.edges) {
+        if (allowedSet.has(a) && allowedSet.has(b)) { adj[a].push(b); adj[b].push(a); }
+      }
+      // Pick a starting street node (if preferKnockturn, start near Gringotts/Knockturn so shady figures slip into the dark alley)
+      const startPool = preferKnockturn
+        ? keys.filter((k) => graph.nodes[k].knockturn || k === "da_gringotts")
+        : keys;
+      const startKey = startPool[Math.floor(Math.random() * startPool.length)];
+      const queue = [[startKey]];
+      const visited = new Set([startKey]);
+      const paths = [];
+      while (queue.length) {
+        const curPath = queue.shift();
+        const last = curPath[curPath.length - 1];
+        if (curPath.length >= 4) paths.push(curPath);
+        for (const nxt of adj[last]) {
+          if (!visited.has(nxt)) {
+            visited.add(nxt);
+            queue.push([...curPath, nxt]);
+          }
+        }
+      }
+      const knockturnPaths = preferKnockturn
+        ? paths.filter((p) => p.some((k) => graph.nodes[k].knockturn))
+        : [];
+      const candidatePaths = knockturnPaths.length ? knockturnPaths : paths;
+      const chosenKeys = candidatePaths.length
+        ? candidatePaths[Math.floor(Math.random() * candidatePaths.length)]
+        : [startKey, adj[startKey][0] || startKey];
+      // Add tiny natural sidewalk jitter (<=0.6%) so walkers don't overlap pixel-for-pixel
+      const jx = (Math.random() - 0.5) * 0.9;
+      const jy = (Math.random() - 0.5) * 0.9;
+      return chosenKeys.map((k) => ({
+        x: Math.max(3, Math.min(97, graph.nodes[k].x + jx)),
+        y: Math.max(6, Math.min(94, graph.nodes[k].y + jy))
+      }));
+    }
+
+    function spawnWalker() {
       const hasActiveEgg = activeWalkers.some((w) => w.isEaster);
       const isEaster = !hasActiveEgg && Math.random() < 0.18;
       const easterMeta = isEaster ? pickRareEasterEgg(state.region) : null;
       const label = isEaster ? easterMeta.label : pickUniqueOrdinaryName();
+
+      // Ordinary respectable wizards never enter Knockturn Alley; only shady figures (e.g. Mundungus Fletcher) slip in
+      const allowKnockturn = !!(easterMeta && easterMeta.id === "egg_mundungus");
+      const path = pickStreetRoute(state.region, allowKnockturn, allowKnockturn);
+      if (!path || path.length < 2) return;
+      const startPt = path[0];
 
       const layer = document.getElementById("map-walkers-layer");
       if (!layer) return;
@@ -2634,9 +2818,10 @@
       const ribbon = document.createElement("div");
       ribbon.className = `walker-ribbon ${isEaster ? "easter-egg" : ""}`;
       ribbon.textContent = label;
-      ribbon.style.left = `${startShop.x}%`;
-      ribbon.style.top = `${startShop.y}%`;
+      ribbon.style.left = `${startPt.x}%`;
+      ribbon.style.top = `${startPt.y}%`;
       if (isEaster && easterMeta) {
+        ribbon.style.zIndex = "15";
         ribbon.title = "Rare Marauder's Map Sighting! Click to record in Chronicle.";
         ribbon.addEventListener("click", (ev) => {
           ev.stopPropagation();
@@ -2650,8 +2835,8 @@
       layer.appendChild(ribbon);
 
       activeWalkers.push({
-        x: startShop.x, y: startShop.y, tx: endShop.x, ty: endShop.y,
-        stepCount: 0, maxSteps: 16 + Math.floor(Math.random() * 10),
+        x: startPt.x, y: startPt.y, path, waypointIdx: 1,
+        stepCount: 0, maxSteps: 65,
         leftFoot: true, isEaster, easterMeta, ribbon
       });
     }
@@ -2659,12 +2844,13 @@
     function addFootprintDot(layer, xPct, yPct, angleDeg, isLeft, isBig) {
       const fp = document.createElement("div");
       fp.className = "footprint-step";
-      const offset = isLeft ? -0.6 : 0.6;
+      // Aspect-corrected perpendicular left/right foot spacing on 16:9 canvas
+      const offsetY = isLeft ? -0.58 : 0.58;
       const rad = (angleDeg * Math.PI) / 180;
-      fp.style.left = `${xPct - Math.sin(rad) * offset}%`;
-      fp.style.top = `${yPct + Math.cos(rad) * offset}%`;
+      fp.style.left = `${xPct - Math.sin(rad) * offsetY * (9 / 16)}%`;
+      fp.style.top = `${yPct + Math.cos(rad) * offsetY}%`;
       fp.style.setProperty("--fp-rot", `rotate(${angleDeg + 90}deg)`);
-      const scale = isBig ? 1.35 : 1;
+      const scale = isBig ? 1.3 : 0.92;
       fp.innerHTML = `<svg width="${9 * scale}" height="${15 * scale}" viewBox="0 0 10 18">
         <ellipse cx="5" cy="5.5" rx="3.4" ry="4.8" fill="#5c3d24" opacity="0.78" />
         <ellipse cx="5" cy="13.5" rx="2.6" ry="3.1" fill="#5c3d24" opacity="0.74" />
@@ -2697,19 +2883,40 @@
 
       const remaining = [];
       for (const w of activeWalkers) {
-        const dx = w.tx - w.x;
-        const dy = w.ty - w.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 2.2 || w.stepCount >= w.maxSteps) { w.ribbon.remove(); continue; }
-        const stepSize = 2.4;
-        const nx = w.x + (dx / dist) * stepSize;
-        const ny = w.y + (dy / dist) * stepSize;
-        const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+        if (!w.path || w.waypointIdx >= w.path.length || w.stepCount >= w.maxSteps) {
+          w.ribbon.remove();
+          continue;
+        }
+        let target = w.path[w.waypointIdx];
+        let dx = target.x - w.x;
+        let dy = target.y - w.y;
+        // Measure distance & heading in true 16:9 visual space so footprints point dead-straight along streets
+        let dxV = dx * 16;
+        let dyV = dy * 9;
+        let distV = Math.hypot(dxV, dyV);
+        while (distV < 24 && w.waypointIdx + 1 < w.path.length) {
+          w.waypointIdx += 1;
+          target = w.path[w.waypointIdx];
+          dx = target.x - w.x;
+          dy = target.y - w.y;
+          dxV = dx * 16;
+          dyV = dy * 9;
+          distV = Math.hypot(dxV, dyV);
+        }
+        if (distV < 24 && w.waypointIdx >= w.path.length - 1) {
+          w.ribbon.remove();
+          continue;
+        }
+        const stepV = Math.min(26, distV);
+        const nx = w.x + (dxV / distV) * (stepV / 16);
+        const ny = w.y + (dyV / distV) * (stepV / 9);
+        const angle = (Math.atan2(dyV, dxV) * 180) / Math.PI;
         const isBig = w.easterMeta && w.easterMeta.id === "egg_hagrid";
 
         addFootprintDot(layer, nx, ny, angle, w.leftFoot, isBig);
         if (w.easterMeta && (w.easterMeta.type === "couple" || w.easterMeta.type === "pair")) {
-          addFootprintDot(layer, nx + 1.5, ny + 1.0, angle, !w.leftFoot, false);
+          const perpRad = (angle * Math.PI) / 180;
+          addFootprintDot(layer, nx - Math.sin(perpRad) * 1.1 * (9 / 16), ny + Math.cos(perpRad) * 1.1, angle, !w.leftFoot, false);
         }
         if (w.easterMeta && w.easterMeta.type === "duel" && w.stepCount % 2 === 0) addDuelSpark(layer, nx, ny);
 
@@ -4967,9 +5174,50 @@
       updateClockUI();
     }
 
+    const REGION_MAP_ART = {
+      diagon: {
+        file: "diagon.png",
+        callouts: [
+          { x: 1140, y: 590, rot: -55, size: 14, text: "CHARING CROSS ROAD" },
+          { x: 635, y: 286, rot: -3, size: 13.5, text: "DIAGON ALLEY" },
+          { x: 356, y: 492, rot: -47, size: 12.5, text: "KNOCKTURN ALLEY" }
+        ]
+      },
+      hogsmeade: {
+        file: "hogsmeade.png",
+        callouts: [
+          { x: 155, y: 112, rot: 0, size: 14, text: "THE BLACK LAKE" },
+          { x: 470, y: 68, rot: 0, size: 13, text: "FORBIDDEN FOREST" },
+          { x: 268, y: 342, rot: -28, size: 12.5, text: "HOGSMEADE STATION" },
+          { x: 618, y: 168, rot: -37, size: 12, text: "HOGWARTS EXPRESS" },
+          { x: 875, y: 460, rot: -15, size: 13, text: "HIGH STREET" }
+        ]
+      },
+      st_mungos: {
+        file: "st_mungos.png",
+        callouts: [
+          { x: 215, y: 695, rot: 0, size: 12.5, text: "PURGE & DOWSE LTD." },
+          { x: 672, y: 58, rot: 0, size: 14.5, text: "ST. MUNGO'S HOSPITAL" }
+        ]
+      }
+    };
+
     function renderMap() {
-      const mapEl = document.getElementById("street-map");
-      mapEl.querySelectorAll(".ribbon-shop-marker").forEach((n) => n.remove());
+      const frameEl = document.getElementById("map-art-frame");
+      const mapImg = document.getElementById("region-ink-map");
+      const calloutsSvg = document.getElementById("map-callouts-svg");
+      const meta = REGION_MAP_ART[state.region] || REGION_MAP_ART.diagon;
+      if (mapImg) {
+        const prefix = window.location.protocol.startsWith("http") ? "/maps/" : "maps/";
+        const targetSrc = prefix + meta.file + "?v=3";
+        if (!mapImg.src.endsWith(targetSrc)) mapImg.src = targetSrc;
+      }
+      if (calloutsSvg) {
+        calloutsSvg.innerHTML = (meta.callouts || []).map((c) =>
+          `<text class="map-ink-callout" x="${c.x}" y="${c.y}" font-size="${c.size}" text-anchor="middle" transform="rotate(${c.rot} ${c.x} ${c.y})">${c.text}</text>`
+        ).join("");
+      }
+      frameEl.querySelectorAll(".ribbon-shop-marker").forEach((n) => n.remove());
       const regionShops = SHOPS.filter((s) => s.region === state.region);
       for (const shop of regionShops) {
         const cartCount = Object.values(getShopCart(shop.id)).reduce((a, b) => a + b, 0);
@@ -4991,7 +5239,7 @@
             <span class="classical-ribbon-label">${shop.shortName}${cartCount > 0 ? ` (${cartCount})` : ""}</span>
           </span>
         `;
-        mapEl.appendChild(btn);
+        frameEl.appendChild(btn);
       }
     }
 
